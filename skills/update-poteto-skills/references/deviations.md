@@ -449,4 +449,6 @@ Decided by Advait after an evaluation comparing `gemini-4-neon` (`xhigh`), Antig
   default unused cross-judge (plus fixing two pre-existing project-marker strings in `models.md` and
   this file so `doctor.mjs global` reports 0 problems).
 
+## Gabriel's local deviations (2026-12-09)
 
+- No Antigravity: every `gemini-4-neon` role runs on Claude Opus 5.5, and `gpt-6.2-sol`/`gpt-6.2-astra` are the installed Codex `gpt-6-sol`/`gpt-6-astra`. Edited in `poteto-mode/models.md`, `poteto-mode/SKILL.md` (Match the model to the job) and `orchestrate/SKILL.md` (provider flags). Keep these through every upstream replay.

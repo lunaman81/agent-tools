@@ -105,7 +105,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Fable 5.2 is categorically eliminated from regular work.** Fable consumes quota rapidly, so never use it for coordinators, daily coding, workhorses, or multi-turn panels (`arena` runners, `interrogate` reviewers). It runs only for a single one-off read-only review when warranted, or for ultra-high complexity work (user-named for this task or two failed Hardest-tasks runs of the same brief). Say which.
 
-**Match the model to the job.** Route commoditized or easy work to `gpt-6.2-sol` (medium), mid-tier scoped work to Opus 5.5 (high), and complex engineering (schema changes, architecture changes, net-new features where architecture is critical) to raw `gemini-4-neon` at `thought_level` `medium` or `high` (never `gemini-pro-orchestrator-neon`). Adjust effort per task, using `xhigh` only for Hardest tasks or flagship writing; never run above `xhigh`. Panel seats keep their listed effort. If a model fails to start, say so and use the role's next eligible model.
+**Match the model to the job.** Route commoditized or easy work to `gpt-6-sol` (medium), and mid-tier scoped work and complex engineering (schema changes, architecture changes, net-new features where architecture is critical) to Opus 5.5 (high), per [models.md](models.md). Adjust effort per task, using `xhigh` only for Hardest tasks or flagship writing; never run above `xhigh`. Panel seats keep their listed effort. If a model fails to start, say so and use the role's next eligible model.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another model. Disagreement is a finding. Resolve it with evidence, not a third vote.
 

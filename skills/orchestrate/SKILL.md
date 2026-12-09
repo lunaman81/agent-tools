@@ -52,7 +52,7 @@ connection error. On kan, `t3-serve-ensure` starts it. For syntax, `t3 thread <s
 A read-only question for another harness is a thread that waits for its reply:
 
 ```bash
-t3 thread start . - --title sub-<group>-<name> --provider codex --model gpt-6.2-sol --wait \
+t3 thread start . - --title sub-<group>-<name> --provider codex --model gpt-6-sol --wait \
   < "$tmp/kickoff.md" > "$tmp/<name>.out"
 ```
 
@@ -92,8 +92,8 @@ t3 thread start <checkoutDir> - --title sub-<group>-<name> --provider claudeAgen
   --model <model-id> --json < "$tmp/kickoff.md"
 ```
 
-Use `--provider codex --model gpt-6.2-sol` for Codex, or
-`--provider antigravity --model gemini-4-neon --option thought_level=high` (or `medium` by complexity; never `gemini-pro-orchestrator-neon`) for Antigravity
+Use `--provider codex --model gpt-6-sol` for Codex, or
+`--provider claudeAgent --model claude-opus-5-5` for Claude (Antigravity is not installed here; see models.md)
 (models from `models.md`). Record the
 printed thread id; it is the only thread you may message later. When the workspace skill's
 command already creates the T3 project and starts the thread, use the identifiers it records
@@ -107,12 +107,12 @@ A read-only, multi-turn child of the other family runs as a thread in your own c
 project, with no checkout of its own:
 
 ```bash
-t3 thread start . - --title sub-<group>-<name> --provider codex --model gpt-6.2-sol --json \
+t3 thread start . - --title sub-<group>-<name> --provider codex --model gpt-6-sol --json \
   < "$tmp/kickoff.md"
 ```
 
 Use `--provider claudeAgent --model <model-id>` for a Claude child, or
-`--provider antigravity --model gemini-4-neon --option thought_level=high` (or `medium` by complexity) for Antigravity. Record
+`--provider claudeAgent --model claude-opus-5-5` for Claude (Antigravity is not installed here; see models.md). Record
 the printed thread id; it is the only thread you may message later. With T3's MCP tools,
 `t3_thread_launch` does the same.
 
