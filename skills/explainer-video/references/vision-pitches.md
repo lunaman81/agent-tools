@@ -1,0 +1,29 @@
+# Vision pitches for technical colleagues
+
+Status: implemented
+
+Preserve the speaker's computational meaning in clear, technically precise spoken English. This user prefers collaborative “we” and direct “We can” statements; never add “we believe.” Remove disfluencies and repetitive explanation; phrasing may change for natural delivery unless the user marks a passage exact. Exact passages and the latest brief take precedence over general copyediting. Do not turn one project's mandatory quotes into required lines for unrelated videos.
+
+Follow the requested narrative motivation. An opening may show useful agent workflows, session-local interpretation, and static answers becoming stale before introducing explicit computation. Avoid immediately repeating source lists or definitions established in the opening. Teach the primitives through a concrete example; a brief preview of their names should not replace the teaching. Later inspection, recomputation, and reuse should visibly answer the opening's problems, with at most one clean callback per concept. Prefer precise verbs such as select, resolve, dereference, transform, classify, aggregate, inspect, trace, reuse, recompute, reconcile, revise, and update.
+
+Avoid invented metaphors and corporate abstractions such as “company brain,” “organizational nervous system,” “knowledge fabric,” “shared substrate,” “living map,” or “leverage accumulated intelligence.” Say “reuse the intermediate computation.” Preserve the user’s own figurative phrasing when requested, with nearby concrete explanation where needed.
+
+For compute-graph explanations, make the graph the principal visual object. Build a persistent graph in stages: introduce real sources and objects, resolve a selection, transform it, compose higher-level results, branch an existing intermediate to demonstrate shared computation, change an upstream object to reveal affected dependencies, and revise a transformation to demonstrate repair. Keep identity and spatial relationships stable. Changing scale should reuse the same vocabulary rather than imply a different system. Move or extend the graph; avoid unrelated slide cuts and paragraphs standing in for animation.
+
+Keep factual distinctions accurate, but do not automatically narrate qualifications about model determinism when the brief does not need them. Explain staleness relative to observed inputs and selected definitions, not unknown live source state. Show the difference between possible downstream impact and work actually needed after reuse or an output-validity check. Revisions, uncertainty, removals, and failed interpretations are real parts of the story.
+
+A vision pitch can be confident while treating quality, cost savings, automatic refresh, and business publication as unproven until evidence exists. Demonstrate intended behavior with clearly labeled illustrations. Keep code editors, terminal recordings, infrastructure diagrams, service names, endpoint catalogs, retry internals, and hosting details out unless the audience’s task needs them. Schema concepts may be essential; database schema diagrams usually are not.
+
+Before production, ensure the storyboard specifies before/after states and visible causal actions, then check the full narration for the requested speaking voice. Acceptance: a technically sophisticated viewer should be able to redraw the basic mechanism from memory and explain how explicit computation enables inspection, reuse, updates, and repair. A beautiful frame alone does not establish an understandable sequence.
+
+## Comprehension audit before production
+
+Read the entire transcript without relying on repository knowledge. For every sentence, ask what a first-time viewer already knows, what this sentence adds, and why it belongs at this point. A technically sophisticated audience still needs the proposed domain introduced. A precise word does not make an unexplained sentence understandable.
+
+Introduce the small set of primitives explicitly, through complete sentences that connect to real examples. Do not narrate section titles or clipped announcements; say “To process those selected tickets, we use a transformation,” rather than “Next, transformations.” Preserve the requested wording, but supply concrete context before an unfamiliar reference. Explain a revision by showing which version of a ticket produced a classification; explain a stale result by showing a summary that still reports a now-resolved issue.
+
+Do not introduce tasks, triggers, run scopes, propagation-block names, cache contracts, coverage policies, source-storage rules, publication controls, or validation cohorts merely because they exist in the implementation. Include them only when necessary to the stated audience goal and after explaining their meaning. Remove defensive statements such as “a confident paragraph is not sufficient” and “we do not need a different system for every question” unless the narrative has established that concern.
+
+Maintain the concrete example through composition, inspection, recomputation, reuse and repair. When returning to an earlier state for a hypothetical error, say so. Every on-screen label must pass the same comprehension audit as narration; operation and output must be visually distinguishable. Give section boundaries deliberate audio silence and a readable visual hold. Do not pad the video with cautions or implementation detail to reach a runtime.
+
+When a shared transformation is revised, show the revision being applied to every relevant input, with visible recomputation of intermediate objects and affected downstream consumers. Keep unchanged values accurate even when their computation reruns. Maintain a running checklist of user feedback and discovered defects during an iterative revision; verify each item before delivery.

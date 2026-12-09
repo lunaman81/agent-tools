@@ -1,0 +1,18 @@
+# Text that ties a global skill to one project. Add a line whenever a leak is found.
+\bgia\b
+\bGia\b
+GoGuardian
+mise run //
+wrangler
+\bdevenv\b
+verify-gia
+gia pages
+origin/master
+docs/docs\.test
+ownedSkills
+\bEffect\b
+Oxlint
+explainer-video
+(^|[\s`(])\.agents/skills/
+`master`
+Oxfmt
