@@ -452,3 +452,4 @@ Decided by Advait after an evaluation comparing `gemini-4-neon` (`xhigh`), Antig
 ## Gabriel's local deviations (2026-12-09)
 
 - No Antigravity: every `gemini-4-neon` role runs on Claude Opus 5.5, and `gpt-6.2-sol`/`gpt-6.2-astra` are the installed Codex `gpt-6-sol`/`gpt-6-astra`. Edited in `poteto-mode/models.md`, `poteto-mode/SKILL.md` (Match the model to the job) and `orchestrate/SKILL.md` (provider flags). Keep these through every upstream replay.
+- Gabriel's own skills live here too (2026-12-10): `boost-prompt`, `cut`, `end-session` and `reorganize-files`, moved from github.com/lunaman81/claude-skills so they install everywhere Poteto does (Mac, MacBooks, cloud). They are not from pstack and have no row in `upstream.tsv`, so an upstream replay never touches them. They are listed in `poteto-set.txt` so `install.sh` links them. Edit them here; the old repo is frozen with a pointer.

@@ -2,13 +2,16 @@ architect
 arena
 benchmark-checklist
 blast-radius
+boost-prompt
 bro
 correct
 create-skill
+cut
+end-session
 figure-it-out
 how
-interrogate
 in-your-own-words
+interrogate
 ketchup
 orchestrate
 poteto-mode
@@ -37,6 +40,7 @@ principle-subtract-before-you-add
 principle-test-behavior-not-implementation
 principle-type-system-discipline
 reflect
+reorganize-files
 setup-poteto
 show-me-your-work
 statechart
