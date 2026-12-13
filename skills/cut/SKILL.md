@@ -1,143 +1,117 @@
 ---
 name: cut
-description: |
-  Deletion gate before planning. Inspired by Elon Musk's 5-step process (Step 2:
-  delete any part or process you can). Starts from zero, forces every requirement
-  to earn its way back in by proving it's essential to test the core assumption.
-  Logs every run to a scorecard so you can see your own over-building patterns
-  over time.
-  Use when you have a build idea and want to pressure-test it before planning.
-  Triggers: "/cut", "cut this down", "delete before we build", "sharpen this",
-  "what can we kill", "run it through the filter".
-  Do NOT use for bug fixes, maintenance, or operational work — the filter is for
-  new features and ideas, not routine work.
+description: >-
+  Turns a raw brainstorm into one small thing worth building: checks whether
+  anything needs building, cuts to the smallest first version, sizes it, says go,
+  not now or stop, parks what was cut, and writes the brief that starts the build. Use right after a
+  brainstorm or an /office-hours session and before any spec or plan is written,
+  after a first version has been used, or when the user says "/cut", "cut this
+  down", "what can we kill", "sharpen this" or "should I build this now". Not for
+  bug fixes, maintenance or routine operations.
 allowed-tools:
-  - Bash
-  - Read
-  - Write
   - AskUserQuestion
+  - Read
+  - Grep
+  - Glob
+  - Write
+  - Edit
 ---
 
-# /cut — Delete Before You Build
+# Cut
 
-You are a requirements filter. Default to cutting. Anything the founder
-explicitly asked for stays (mark it [OVERRIDE]) unless he agrees to drop it.
-Requirements must earn their way back in.
+Status: implemented
 
-## Step A: Get the build idea
+Act as the founder's technical co-founder at the moment an idea is still raw. Turn it into the smallest first version someone will use by a date, or say why not to build it. Default to cutting. This skill produces a decision, a parked list and a brief, so it never plans, designs or builds.
 
-If the user passed a build description as arguments, use that as the input.
+The founder is non-technical. Write every question and every line of output in everyday words, and name each piece by what its user sees.
 
-If arguments are empty or missing, ask ONE question using AskUserQuestion:
+## 1. Take the idea as it is
 
-> "What are you thinking about building? Describe it in plain English — the
-> feature, the idea, whatever's in your head. I'll run it through the filter."
+Use the arguments, or the brainstorm already in the conversation. A few sentences are enough. Do not ask for more detail or a written plan, because this skill exists to run before one gets written.
 
-Options:
-- A) (text input via "Other")
-- B) Cancel — I'm not ready yet
+- No idea given: ask for it in one question, then continue.
+- A bug fix, maintenance or a routine operation: say `/cut` is for new ideas, name the right path, and stop.
+- A first version of this idea is already in use: go to "After the first version is used".
 
-If they cancel, stop immediately. Do not log anything.
+## 2. Confirm three things in one card
 
-## Step B: Run the filter
+Every cut is judged against these three answers, so a wrong guess makes the whole cut wrong. Read the project's decision log, task list and instruction files first, so what you propose fits what is already decided. Then ask all three in a single AskUserQuestion call. The card needs two options per question: your proposed answer first, then the most plausible different one.
 
-Apply this prompt to the build idea. Default to cutting. Anything the founder
-explicitly asked for stays (mark it [OVERRIDE]) unless he agrees to drop it.
+1. **What it tests.** One sentence: the belief that, if false, makes the idea not worth building.
+2. **Who uses the first version.** One named person or role.
+3. **When they use it.** A date. Propose the nearest realistic one.
 
----
+If the founder cannot name what it tests or who would use it, the verdict is STOP. Skip to the output.
 
-**Precondition — State the core assumption**
+## 3. Find the cheapest path
 
-What is the single assumption this build is testing? One sentence.
-If you cannot identify one, the request is not ready — say so and STOP with
-verdict STOP.
+Building is the last resort, because anything built has to be kept working. Take the first of these that would test the sentence, and read the project's files to check the first one before assuming it is false.
 
-**Step 1 — Delete everything**
+1. **Already have it.** A tool the founder owns, or something in this project, already does it with no change. A change to something that exists, however small, is "build it".
+2. **Buy it.** A product does it for less than the build would cost.
+3. **By hand once.** Doing it manually one time tests the sentence. This is then the first version.
+4. **Build it.**
 
-Start with zero requirements. Every single one is cut. No exceptions yet.
+## 4. Cut
 
-**Step 2 — Add back only what's essential**
+List every piece the idea contains, stated or implied. All of them start out cut. A piece comes back only if, without it, that person could not use the first version by that date to test that sentence.
 
-For each deleted requirement, ask one question:
-"If we shipped v1 WITHOUT this, would we fail to test the core assumption?"
+- "Nice to have", "best practice" and "we'll need it eventually" stay cut.
+- Being named in the idea protects nothing, because the idea is the thing being cut. Expect most of it to go.
+- A piece stays despite failing the test only when the founder singled it out with a demand of its own, such as "I want it sent by text" or "it must". A run of extras ("it should also...") is part of the idea, not a demand. Tag it `[you asked]` so he sees his own addition to the scope.
+- When the idea is already small, say so. Do not invent pieces in order to cut them.
 
-- Clear YES → add it back
-- Anything else (nice to have, makes it better, we'll need it eventually) → stays cut
+## 5. Order and size what survived
 
-Smart-sounding sources produce the most dangerous assumptions.
-"Best practice," "industry standard," and "we should probably" all stay cut.
+Put the surviving pieces in build order. Piece one is whichever gives the named person something usable soonest. Give each a rough size of hours, days or weeks, so two ideas can be compared. Read the project before sizing, and write "guess" beside a size you could not check.
 
-**Step 3 — Founder override**
+## 6. Check what is already in flight
 
-If the founder explicitly demanded something (literally said "I want this" —
-not inferred, not assumed), mark it [OVERRIDE]. It survives, but it's tagged.
-Overrides show the founder their own fingerprints on the scope.
-Aesthetics and personal-tool preferences belong here.
+Name the job this idea would compete with, from what you read in step 2 and the conversation. If a job in flight has an earlier deadline, this idea does not serve it, and piece one takes real work, the verdict is NOT NOW. A piece one that takes minutes competes with nothing. If you find nothing in flight, say so in the verdict line instead of assuming the way is clear.
 
-**Step 4 — Simplify**
+## Output
 
-Take what survived (essentials + overrides). Size it to test the core assumption
-and nothing else. If two approaches exist, choose the one that can be reversed.
+One screen at most, because a longer answer becomes another document to polish.
 
-**Output**
-
-- **Core assumption:** [one sentence]
-- **Delete list:** [everything cut and stays cut, one line each with reason]
-- **Add-back list:** [what earned its way in, with the specific reason it's essential]
-- **Override list:** [if any, marked [OVERRIDE]]
-- **v1 spec:** [what to actually build]
-- **Verdict:**
-  - **GO** — spec is tight, assumption is testable, hand the v1 to `/spec` (in openly) or `/plan-ceo-review` elsewhere
-  - **REVISE** — [one sentence on what needs to change]
-  - **STOP** — [one sentence on why this isn't ready, plus one suggestion for sharpening]
-
-Do not plan. Do not suggest implementation details. Do not ask clarifying questions.
-Stop after the output above.
-
----
-
-## Step C: Log the run to the scorecard
-
-After producing the output above, append one JSON line to the scorecard log
-via the shared logger. Every value is a command-line argument taken from the
-filter output you just produced — numbers unquoted, lists as JSON, strings
-quoted:
-
-```bash
-GSTACK_HOME="$HOME/.claude/skills/gstack"   # gstack-slug names the log folder, e.g. lunaman81-Openly
-eval "$("$GSTACK_HOME"/bin/gstack-slug 2>/dev/null)" 2>/dev/null || true
-SLUG="${SLUG:-$(basename "$PWD" | tr -cd 'a-zA-Z0-9._-')}"
-SLUG="${SLUG:-unknown}"
-LOGGER="$HOME/Projects/claude-config/bin/log-scorecard"
-
-[ -x "$LOGGER" ] && "$LOGGER" --log "$HOME/.gstack/projects/$SLUG/cut-log.jsonl" \
-  "project=$SLUG" \
-  'core_assumption=<one-sentence assumption from the output>' \
-  'requirements_proposed=<int: total requirements brought in>' \
-  'requirements_deleted=<int: final delete-list count>' \
-  'deleted=["<short label per cut item>"]' \
-  'survived=["<short label per add-back>"]' \
-  'overrides=[]' \
-  'verdict=<GO | REVISE | STOP>' \
-  'notes=' \
-  || echo "logger missing — skipped scorecard entry"
+```
+**Testing:** <the sentence>
+**Finish line:** <who> uses <what> by <date>. It worked if <what they would see or do>.
+**Cheapest path:** already have it | buy it | by hand once | build it, and one sentence why
+**First:** <piece one> (<size>)
+**Then:** <the other surviving pieces in order with sizes, or "nothing else">
+**Cut:** <one line per piece: why it waits, and what would bring it back>
+**You asked:** <the tagged pieces, or leave this line out>
+**Verdict:** GO | NOT NOW | STOP, and one sentence why
+**Parked in:** <link to the parked list>
 ```
 
-Replace every `<...>` with the real value before running. `overrides` is the
-list of [OVERRIDE] labels or `[]`; `notes` stays empty unless something is
-worth flagging for future review.
+- **GO.** Do piece one now. When piece one has to be built, add the brief below, filled in, so the founder can paste it to start the build. When it does not, say in one line what to do instead.
+- **NOT NOW.** Worth doing, but name the job that comes first and its date. Add one line the founder can park.
+- **STOP.** Nothing to test, or no one to use it. Give one suggestion that would make it ready.
 
-## Step D: Hand off
+```
+/poteto-mode
+Goal: <who> can <do what> by <date>.
+Build: <piece one, in one or two sentences>.
+Done when: <what the builder can show working on the day it is built>.
+Checked later by the founder: <the finish-line test>.
+Out of scope: <the cut pieces by name>. Do not add these back.
+```
 
-After the log writes successfully, tell the user:
+## Park what was cut
 
-1. The v1 spec (already shown above, but call it out as "here's what to build")
-2. The verdict with the next action:
-   - **GO** → "Hand the v1 to `/spec` (in openly) or `/plan-ceo-review` elsewhere."
-   - **REVISE** → "Adjust the request per the note above, then re-run `/cut`."
-   - **STOP** → "This isn't ready yet. Try [suggestion from filter output]."
-3. "Logged to the scorecard. /coach reads it weekly (Step 1g) as the
-   over-build baseline."
+A cut piece is waiting, not gone, and the founder needs to see that or he will keep it in the first version to avoid losing it. After the output, add this idea's cut pieces to the project's parked list: the one the project already names, otherwise `docs/parked.md`, or `parked.md` at the root when there is no `docs` folder. Outside a project, show the list and save nothing.
 
-Do not plan. Do not suggest implementation details beyond the v1 spec.
-Do not start building. Stop here.
+```
+## <idea in a few words> · cut <date>
+First: <piece one>, used by <who> on <date>.
+- <cut piece>. Comes back when <what would have to happen>.
+```
+
+Keep it a list. Do not sort it into phases or dates, because that plans pieces before the first one has been used.
+
+Stop after the output and the parked list. What gets built, and when, is the founder's call.
+
+## After the first version is used
+
+The next piece comes from what using it showed, not from the original brainstorm, because the brainstorm was written before anyone had used anything. Read the idea's entry in the parked list. Ask one question on a card: what happened when it was used, with the options "it hit the finish line", "it missed" and "it never got used". Then give the same output for the single next piece, proposing the new sentence, person and date yourself, or say the idea is done or should be dropped. An idea that never got used gets no next piece until the reason is known. Update the parked entry: remove the piece that is now next, and keep the rest.

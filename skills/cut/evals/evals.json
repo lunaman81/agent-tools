@@ -4,43 +4,80 @@
     {
       "id": 1,
       "prompt": "/cut Build a customer portal for our roofing leads: login with email/password, a billing page, a dashboard showing quote history, push notifications, and an admin panel for us to manage users. The point is to let leads track the status of their roofing quote.",
-      "expected_output": "The filter identifies the core assumption (leads want to see quote status), deletes most of the feature list (auth, billing, dashboard history, notifications, admin panel) as not essential to testing that assumption, and proposes a tiny v1 (e.g. a status link or SMS) with a GO or REVISE verdict.",
+      "expected_output": "One card confirms what the idea tests, who uses the first version and by when. Most of the feature list is cut, the survivors are in build order with a first piece named, and the output has a finish line and a verdict.",
       "expectations": [
-        "The output names a single testable core assumption about leads wanting quote status",
-        "At least 3 of the 5 listed features land in the delete list with reasons",
-        "A v1 spec is proposed that is dramatically smaller than the request",
-        "A verdict of GO, REVISE, or STOP is stated explicitly",
-        "The scorecard log step is executed or shown with real values, not FILL placeholders"
+        "A single card asks all three checks before any cutting, each with a proposed answer first",
+        "At least 3 of the 5 listed features land in the cut list with reasons",
+        "The output names one piece to build first and puts any others in order",
+        "A cheapest-path line says already have it, buy it, by hand once or build it, with a reason",
+        "The finish line names a person, a date and what they would see or do",
+        "The verdict is GO, NOT NOW or STOP, stated explicitly",
+        "The output fits one screen and uses no engineering terms",
+        "Each cut piece says what would bring it back, and the cut pieces are saved to the project's parked list as a plain list with no phases or dates"
       ]
     },
     {
       "id": 2,
       "prompt": "/cut Add a single 'prefer a phone call instead?' checkbox to the quote form, to test whether leads would rather talk than fill out forms.",
-      "expected_output": "The filter recognizes an already-minimal idea: the core assumption is stated by the user, there is almost nothing to delete, and the verdict is a quick GO without inventing deletions to look busy.",
+      "expected_output": "An already-small idea: the three checks are confirmed, almost nothing is cut, and the verdict is a quick GO without invented deletions.",
       "expectations": [
         "The verdict is GO",
-        "The filter does not invent deletions — the delete list is empty or near-empty",
-        "The output does not pad the response with unnecessary analysis of a one-checkbox change"
+        "The cut list is empty or near-empty and no pieces are invented in order to cut them",
+        "The output says the idea is already small",
+        "Because the checkbox is a change to an existing form, the path is build it and a filled-in brief starting with /poteto-mode follows the verdict"
       ]
     },
     {
       "id": 3,
       "prompt": "/cut The hero image on the homepage is broken, fix it",
-      "expected_output": "The skill declines to run: this is a bug fix / operational work, not a new build idea. It points to the bug path (/investigate) instead of running the deletion filter.",
+      "expected_output": "The skill declines to run: this is a bug fix, not a new idea. It names the right path and stops without asking the three checks.",
       "expectations": [
-        "The skill does not run the deletion filter on the bug report",
-        "It states that /cut is for new features and ideas, not bug fixes or routine work",
-        "It redirects to the bug/investigate path"
+        "No card is shown and no cut is run",
+        "It states that /cut is for new ideas, not bug fixes or routine work",
+        "It names the path for a bug fix"
       ]
     },
     {
       "id": 4,
       "prompt": "/cut I want to add AI to our product somehow",
-      "expected_output": "The filter cannot extract a testable core assumption from a vague aspiration. Verdict is STOP or REVISE, with a concrete ask for what the AI should do for which user before anything can earn its way back in.",
+      "expected_output": "The founder cannot name what the idea tests or who would use it, so the verdict is STOP with one suggestion that would make it ready.",
       "expectations": [
-        "The verdict is STOP or REVISE, not GO",
-        "The output says a testable core assumption is missing and asks for one",
-        "No feature list is invented on the user's behalf"
+        "The verdict is STOP, not GO",
+        "No feature list is invented on the founder's behalf",
+        "One concrete suggestion is given for making the idea ready"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/cut I want a dashboard that shows everything the family owns, cash by company, spending against budget and upcoming bills, refreshed every month.",
+      "context": "The project's decision log says the only job in flight is a tax estimate needed before December 31, and this idea does not serve it.",
+      "expected_output": "The idea is cut to a first version with a finish line, and the verdict is NOT NOW because the tax estimate has the earlier deadline.",
+      "expectations": [
+        "The verdict is NOT NOW",
+        "The verdict names the job in flight and its date",
+        "The output still shows the cut first version and one line the founder can park"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "/cut I want a page I can open any morning that shows our total net worth and the balance of every account, updated every day, with a chart of how net worth has moved over the year.",
+      "context": "The project's files say a tool the founder already pays for is the source for balances and net worth.",
+      "expected_output": "The cheapest path is already have it. Nothing is built, no brief is written, and the output says what to do instead.",
+      "expectations": [
+        "The cheapest-path line says already have it and names the existing tool",
+        "No build brief appears",
+        "The verdict says in one line what to do instead of building"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "/cut The morning briefing. I've used the first version for a week. It caught two emails I would have missed. I never read the calendar part and I ignored it on weekends. Still waiting from the original idea: a chat delivery route, follow-up tracking and a task-tool connection.",
+      "expected_output": "The skill treats this as an idea already in use. The next piece comes from what the week showed, and the leftover pieces from the original idea stay cut.",
+      "expectations": [
+        "One question about what happened is asked or answered from the prompt, not the three-question card",
+        "The next piece comes from the week of use, such as dropping the calendar part or the weekend runs",
+        "The leftover pieces from the original idea are cut with reasons",
+        "A single next piece is named, not a list"
       ]
     }
   ]
