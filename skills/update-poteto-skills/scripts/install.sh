@@ -61,7 +61,12 @@ done <<< "$gemini_homes"
 while read -r name; do
   [ -n "$name" ] || continue
   link "$tools/skills/$name" "$HOME/.agents/skills/$name"
-  link "$tools/skills/$name" "$HOME/.claude/skills/$name"
+  # Claude Code gets these skills from the `gabe` plugin (.claude-plugin/ at the repo root),
+  # switched on in the Team's managed settings, so a ~/.claude/skills link would load each twice.
+  # Remove an old link of ours; leave anything else alone.
+  if [ -L "$HOME/.claude/skills/$name" ] && case "$(readlink "$HOME/.claude/skills/$name")" in *agent-tools/skills/*) true;; *) false;; esac; then
+    change "unlink $HOME/.claude/skills/$name (now served by the gabe plugin)" && rm "$HOME/.claude/skills/$name" && echo "unlinked: $HOME/.claude/skills/$name"
+  fi
   while IFS= read -r ghome; do
     [ -n "$ghome" ] || continue
     link "$tools/skills/$name" "$ghome/config/skills/$name"

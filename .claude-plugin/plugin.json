@@ -1,5 +1,8 @@
 {
   "name": "gabe",
   "description": "Gabriel's shared skills, on in every project, on the Mac and in cloud sessions.",
-  "version": "0.1.0"
+  "version": "0.2.0",
+  "skills": "./skills",
+  "agents": ["./agents/poteto-agent.md"],
+  "hooks": "./hooks/hooks.json"
 }

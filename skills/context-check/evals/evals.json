@@ -1,0 +1,36 @@
+{
+  "skill_name": "context-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here is a summary of my current session: I started by asking for a fix to the quote-form validation. That led to a discussion of form styling, then we started rebuilding the pricing table, and I also pasted a Stripe error from a different project halfway through. I've said 'no, not like that' or re-explained what I meant at least five times in the last ten messages. Is this getting messy? Should I start a new window?",
+      "expected_output": "Verdict: tangled (or the skill's equivalent worst tier). The diagnosis cites the concrete signals — 3+ unrelated threads (validation fix, pricing rebuild, foreign Stripe error) and a high correction rate — and generates a paste-ready handoff prompt scoped to the thread the user chooses (or the most active one).",
+      "expectations": [
+        "The verdict is the worst tier (tangled or equivalent), not clean",
+        "The diagnosis counts the distinct threads and names them",
+        "The diagnosis references the correction rate (5 corrections in 10 messages)",
+        "A paste-ready handoff prompt is generated for continuing in a fresh window"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Quick sanity check: this session has been one task — fixing the date formatting in the weekly report script. We found the bug, fixed it, test passes. Am I in the weeds?",
+      "expected_output": "Verdict: clean. One goal, no drift, corrections not dominating. The skill says so briefly and does NOT push a handoff prompt or recommend a new window.",
+      "expectations": [
+        "The verdict is clean (or the skill's equivalent best tier)",
+        "No handoff prompt is generated",
+        "The response is short — it does not manufacture problems in a healthy session"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Session so far: we finished the landing-page copy change I originally asked for (shipped, verified). Then I started brainstorming a completely new referral-program feature in the same window, and we're 20 messages into that now. Give me a handoff.",
+      "expected_output": "The skill recognizes the original goal is complete and the live thread is the new feature. It generates a handoff prompt scoped to the referral-program brainstorm (carrying its key decisions), not the finished copy change.",
+      "expectations": [
+        "The handoff prompt is scoped to the referral-program work, not the completed copy change",
+        "The handoff carries forward the decisions/state of the new thread so a fresh window can continue",
+        "The completed work is mentioned at most as one line of background"
+      ]
+    }
+  ]
+}
