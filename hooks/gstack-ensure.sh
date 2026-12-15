@@ -42,8 +42,23 @@ if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] && [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; t
   done
 fi
 
-# Normal case: gstack is already there.
-[ -d "$GSTACK_DIR/bin" ] && exit 0
+# gstack 1.100+ links only its "core" pack by default; retro, diagram, design-shotgun and
+# gstack-upgrade sit in other packs. --include asks for them and is saved for later upgrades.
+GSTACK_INCLUDE="retro,diagram,design-shotgun,gstack-upgrade"
+kept_missing() {
+  local n
+  for n in $GSTACK_KEEP; do [ -e "$HOME/.claude/skills/$n/SKILL.md" ] || return 0; done
+  return 1
+}
+
+# Normal case: gstack is already there. Re-link only if one of the kept five went missing
+# (a gstack upgrade can drop them).
+if [ -d "$GSTACK_DIR/bin" ]; then
+  kept_missing || exit 0
+  echo "[gabe] a kept gstack skill is missing; re-running gstack setup with --include $GSTACK_INCLUDE"
+  ( cd "$GSTACK_DIR" && ./setup --team --include "$GSTACK_INCLUDE" ) || echo "[gabe] gstack setup failed."
+  exit 0
+fi
 
 command -v git >/dev/null 2>&1 || { echo "[gabe] gstack skipped: no git"; exit 0; }
 if ! command -v bun >/dev/null 2>&1; then
@@ -64,5 +79,5 @@ fi
 rm -rf "$GSTACK_DIR" 2>/dev/null || true
 mv "$TMP" "$GSTACK_DIR" || { echo "[gabe] gstack move failed."; rm -rf "$TMP" 2>/dev/null || true; exit 0; }
 # Setup runs AFTER the move: it records absolute paths in the links it writes.
-( cd "$GSTACK_DIR" && ./setup --team ) || echo "[gabe] gstack setup failed; run (cd $GSTACK_DIR && ./setup --team) by hand."
+( cd "$GSTACK_DIR" && ./setup --team --include "$GSTACK_INCLUDE" ) || echo "[gabe] gstack setup failed; run (cd $GSTACK_DIR && ./setup --team) by hand."
 exit 0
