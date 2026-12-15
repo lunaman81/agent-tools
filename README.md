@@ -83,3 +83,15 @@ the `adapted` files, keeps the recorded deviations and asks before substantial c
   point those at your own ElevenLabs key and page host.
 - `orchestrate` mentions `t3-serve-ensure`, a helper on the author's host. Start your T3 server
   however you normally do.
+
+## Shared skills package (Claude Code, every project, Mac and cloud)
+
+`plugins/gabe/skills/` holds skills packaged as the `gabe` Claude Code plugin. Team admin settings
+switch it on for every session; on a Mac without them:
+
+```sh
+/plugin install gabe --marketplace lunaman81/agent-tools
+```
+
+`ce-brainstorm` is Every's skill (MIT, `LICENSE-every`) with one local change: it hands off to
+`/poteto-mode` instead of `ce-plan`/`lfg`. Upstream copy: `~/.claude/packs/compound-engineering`.

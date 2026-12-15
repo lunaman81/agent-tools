@@ -1,0 +1,7 @@
+{
+  "name": "agent-tools",
+  "owner": { "name": "lunaman81" },
+  "plugins": [
+    { "name": "gabe", "source": "./plugins/gabe", "description": "Gabriel's shared skills, on in every project." }
+  ]
+}
