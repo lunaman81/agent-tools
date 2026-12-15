@@ -32,6 +32,16 @@ hide_gstack_extras() {
 }
 trap hide_gstack_extras EXIT
 
+# Cloud only: poteto-agent reads ~/.agents/skills/poteto-mode/SKILL.md and its principle leaves.
+# On the Mac, update-poteto-skills/scripts/install.sh links those; in a cloud session nothing does,
+# so point ~/.agents/skills at this plugin's own copies. Never overwrite an existing entry.
+if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] && [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+  mkdir -p "$HOME/.agents/skills"
+  for d in "$CLAUDE_PLUGIN_ROOT"/skills/*/; do
+    d="${d%/}"; [ -e "$HOME/.agents/skills/${d##*/}" ] || ln -s "$d" "$HOME/.agents/skills/${d##*/}"
+  done
+fi
+
 # Normal case: gstack is already there.
 [ -d "$GSTACK_DIR/bin" ] && exit 0
 
