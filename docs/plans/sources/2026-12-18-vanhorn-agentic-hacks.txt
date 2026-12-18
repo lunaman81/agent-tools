@@ -1,0 +1,189 @@
+TITLE: Every Agentic Engineering Hack I Know (December 2026)
+[unstyled] I'm literally writing this from a lacrosse field right now, which is amazing. No laptop on my lap. Just my iPhone driving T3 Code on my Mac at home.
+[unstyled] New rule for myself: every 30 days, assume my workflow is obsolete. Test the new models. Try the new tools. Throw out what you love. I was on a 90-day cycle before, which is too slow, and that is how I almost missed T3 Code.
+[unstyled] This is the fourth edition. In March I posted "Every Claude Code Hack I Know" (928K views). In June I posted "Every Agentic Engineering Hack I Know" (1M views). In October I wrote Attack of the Personal Agents.
+[unstyled] A lot changed in two months. I stayed a student, tested the new tools, and threw out what I loved. I dropped cmux for T3 Code, benchmarked 16 browser and Mac computer-use tools to ditch Claude in Chrome for faster background winners, split my day between Gemini 4 Neon and Claude Opus 5.5 with a different model reviewing every plan, and keep an abliterated model pinned right beside them for when frontier models say no. Along the way, last30days crossed 80,000 GitHub stars.
+[unstyled] These are the hacks I actually run in December.
+[unstyled] HACKS
+[unordered-list-item] Every 30 days, assume your workflow is obsolete. Test the new models and throw out what you love.
+[unordered-list-item] The YOLO TL;DR still holds: paste this whole article into your agent, tell it to build a plan to set up everything in it, and work the plan one hack at a time.
+[header-two] 1. I Dropped cmux for T3 Code (And Stopped Lugging My Laptop to the Field)
+[unstyled] In June and October I lived in cmux, and I dropped it for T3 Code (built by Theo and Julius). Trevin Chow, who I build Printing Press with, mentioned T3 casually and I ignored him.
+[unstyled] "You have to do it because of the mobile app." That one-sentence pitch from Dan Shapiro - founder of Glowforge and the guy who originally installed Claude Code on my computer - is what pushed me over the edge.
+[unstyled] He was right. My cmux mobile setup was a hack on top of Claude Code remote control because cmux's mobile app was not ready. T3's desktop app plus its mobile app is in perfect sync. I still haul my laptop around sometimes - I still blow through T-Mobile's highest hotspot tethering plan every single month (50 GB plus multiple 10 GB add-on passes) from agents running in my laptop bag on the go - so I am not completely untethered. What changed is I no longer have to drag my laptop to a soccer or lacrosse field. Now 19% of my T3 threads start straight from my iPhone.
+[blockquote] T3 desktop is the best tool for agentic engineering right now. You should strongly consider it. But that plus the mobile app?! That is a "DROP EVERY WORKFLOW IN YOUR LIFE AND SWITCH RIGHT NOW MOMENT."
+[unordered-list-item] @mvanhorn, X, 43,825 views
+[atomic]  
+[unstyled] Three T3 details that hooked me:
+[unordered-list-item] Input, Working, and Settled on the left sidebar is the new Inbox Zero for AI ADD. You triage whatever needs your input, archive finished threads to Settled, and keep the rest churning.
+[unordered-list-item] Command+Option+N opens a blank scratch thread immediately, and Command+1/2/3/4 jumps between active threads. It automatically inherited all my existing Claude Code skills, even when I run Gemini 4 Neon.
+[unordered-list-item] Inline HTML rendering right inside a thread. You never have to open a browser or export static mocks just to compare design options. While writing this exact article, we were debating cover options for X's new mobile article card crop (which slices 22% off both sides and covers the bottom 44% with the title). Instead of describing layouts in text, Neon rendered an interactive HTML comparison of all three cover options right inside my T3 thread, complete with live toggles for Desktop 5:2, X Mobile Card, and crop guides.
+[atomic]  
+[unstyled] Quick shoutout to Orca and its founder Jinjing Liang, who is super impressive and putting up insane growth. I feel like my smartest friends are using T3 or Orca. Orca is genuinely great, and the only reason I landed on T3 is that I do not think in projects. Half my day starts from a blank slate, and T3's scratch-thread UX matches how my brain works.
+[unstyled] HACKS
+[unordered-list-item] Install T3 Code and pair the mobile app on day one. Your existing Claude Code skills carry over automatically.
+[unordered-list-item] Treat T3's left sidebar like email: clear Input, watch Working, send done threads to Settled.
+[unordered-list-item] If you prefer a project-first terminal IDE with git worktrees and a mobile companion, check out Orca.
+[header-two] 2. Your Browser and Computer-Use Setup Is Outdated
+[unstyled] Your browser and computer-use setup is outdated. Claude in Chrome, 55k-star agent-browser, and 40k-star Playwright MCP all got smoked when I benchmarked 16 browser and desktop tools head-to-head on one Apple Silicon Mac (full 16-tool benchmark). When I switched to T3, I left Claude in Chrome and Codex's native computer use behind because I hated agents stealing focus or stopping to hand work back to me. The two browser winners - Ardia (3.7k stars) and OpenCode browse (1.3k stars) - are almost unknown on GitHub and crushed the famous incumbents on speed, RAM, and token size.
+[unstyled] The short answer for your stack:
+[unordered-list-item] Native Mac apps: cua-driver in embedded background mode. Tiny memory footprint, zero focus steal, inherits your terminal or T3 permissions cleanly, and five separate tools in the benchmark all converged on it under the hood.
+[unordered-list-item] Browser use if you will switch browsers (what I did): Ardia (GitHub) driven by ARDIA_BACKGROUND=1 ardia browse. Real Chromium with 1Password and Touch ID Passkeys, fast warm loads, zero Chrome remote-debugging popups, zero debugging infobar, and built-in prompt-injection fences.
+[unordered-list-item] Browser use if you stay in Google Chrome: OpenCode browse. Pairs once over an encrypted Chrome extension so you turn Chrome remote debugging off forever and shrink page snapshots dramatically compared to heavy tools. If you are building cloud browser-agent pipelines rather than driving your local Mac session, Browser Use is also worth keeping on your radar.
+[unstyled] Here is what background computer use actually unlocks in real life. I had to give a Chanukah presentation to my daughter's 5th-grade class. I handed the idea to T3 with /ce-plan. My agent wrote AppleScript to lay out 17 Keynote slides, rendered four custom 60fps looping animations, generated a 60-second Rugrats-style Chanukah cartoon, and then used cua-driver to click directly inside Keynote's Animate and Movie inspectors to wire up every Anvil slam, 3D Cube transition, click-to-reveal celebrity card, flickering menorah flame, and spinning dreidel without me touching Keynote once.
+[atomic]  
+[unstyled] And when Neon hit its one silly refusal yesterday - refusing to solve a CAPTCHA inside Ardia - I opened T3 on my phone and submitted PR #6818 to Ardia so tabs.handoff hands a CAPTCHA tab to the human and automatically wakes the agent the second you click Done.
+[unstyled] HACKS
+[unordered-list-item] Install cua-driver in embedded background mode for native Mac apps: /bin/bash -c "$(curl -fsSL https://cua.ai/driver/install.sh)".
+[unordered-list-item] For browsers, switch to Ardia (ARDIA_BACKGROUND=1 ardia browse) or stay in Chrome with OpenCode browse.
+[unordered-list-item] Add one standing rule to your agent config: never steal foreground focus, prefer snapshots over screenshots, and close every tab you opened.
+[header-two] 3. Gemini 4 Neon, Opus 5.5, and Calling Fable In as a Consultant
+[unstyled] Opus 5.5 and Gemini 4 Neon are equal daily drivers for me now. Inside T3 Code I keep both pinned at the top, and lately I start most fresh threads on Neon. Neon feels faster, my credits last longer, and Neon seems to say yes more, which I appreciate.
+[unstyled] I still lean hard on Claude Opus 5.5 because a lot of my skills, especially my open source workflows, were built for Claude. And when a thread needs a different strength mid-stream, I use T3's live context handoff instead of starting over. On a recent live demo I built a feature in Neon, then handed the same thread straight over to Opus 5.5 to cut the launch video.
+[unstyled] Then there is Fable. I am so terrified of burning through my weekly Claude limits that I almost never touch Fable, even when it sits at 100% left. Last week I woke up to five straight days of failure on one of my private automation skills. After a reset, I finally pulled out the big gun: Fable. Instead of asking it to debug politely, I told it to act as an outside engineering consultant brought in to audit and fire the old agent team behind the project. That framing worked immediately. When an agent team has dug itself into a five-day hole, bring in a bigger model with explicit permission to throw the old approach out.
+[unstyled] HACKS
+[unordered-list-item] Start fast exploration, life admin, and fresh builds on Gemini 4 Neon. Use Opus 5.5 for Claude-native skills and heavy open source workflows.
+[unordered-list-item] Use T3's mid-thread context handoff whenever you want a second brain on an existing session without re-explaining anything.
+[unordered-list-item] Stuck in a multi-day bug loop? Pull out Fable and prompt it as an outside consultant hired to fire the previous engineering team.
+[header-two] 4. When Frontier Models Say No, Hand Off to an Abliterated Model
+[unstyled] Every frontier model has a nanny-bot moment where it refuses a completely normal errand on your own accounts.
+[unstyled] Last week I asked Opus 5.5 to add Touchless TSA to my wife's Alaska Airlines account. Opus 5.5 refused: "I'm not allowed to type passport numbers or other government ID into a form, even when you ask."
+[unstyled] Two months ago that was a dead end. Inside T3 Code, I clicked context handoff from Opus 5.5 straight to an abliterated DeepSeek model running through OpenCode on LunaRoute. Ten seconds later: "Done. Her account now has both pieces."
+[atomic]  
+[unstyled] Abliterated models have their refusal direction mathematically stripped out while keeping the underlying reasoning intact. I do not daily-drive them for big codebases, because Neon and Opus 5.5 are smarter. I keep one pinned as my third favorite in T3 purely as an escape hatch. The second Opus or Neon lectures me on a harmless personal task, I hand the thread off and let the abliterated model finish the job.
+[unstyled] Quick heads-up: LunaRoute has not publicly launched their abliterated model yet, though if you ask founder Eran Sandler nicely he might give you early access.
+[unstyled] HACKS
+[unordered-list-item] Wire OpenCode + LunaRoute into T3 and pin an abliterated model right next to Opus 5.5 and Neon (ping Eran Sandler nicely for early access).
+[unordered-list-item] Never argue with a model refusal. Hit context handoff to the abliterated model and move on.
+[header-two] 5. Have Another Model Review Your Plans (And Turn Every Frustration Into a Skill)
+[unstyled] Every single idea, bug report, screenshot, or half-formed feature still starts the exact same way: /ce-plan, then /ce-work, using Compound Engineering from Kieran Klaassen and Trevin Chow at Every.
+[unstyled] The upgrade that makes skipping human review safe is having a different model review your plans inside /ce-plan. It is not about any single reviewer - I happen to use Codex to review my Neon and Claude plans, while Gemini reviewing Claude or Claude reviewing Gemini works just as well. One model drafts the plan, a second model audits it for edge cases, missing invariants, and over-engineering, the plan gets tightened, and only then does /ce-work build it. You get the rigor of a paranoid senior staff engineer without ever opening a markdown file.
+[unstyled] And the habit from June and October that keeps compounding hardest is turning every frustration into a skill. Whenever an agent trips over the same workflow twice, I do not fix it by hand - I run /ce-plan on "that was painful, turn this into a skill" and let /ce-work save it once so I never hit it again. The best surprise in T3 Code is that Gemini 4 Neon automatically inherited every Claude Code skill I already built with zero extra setup, so every skill you write now pays off across every model you run.
+[unstyled] Because of that loop, I don't have a text editor anymore. I don't believe in reading plans. I certainly don't believe in reading code. The plan exists to keep the agent from getting lazy - it is the agent's homework, never yours. If I have a question, I ask inline ("TLDR?" or "eli5 this plan"). In 2027, reading agent plans will feel like reading code does in 2026.
+[unstyled] Does shipping this way actually hold up? last30days just crossed 80,000 GitHub stars after we rebuilt its compute engine in Rust, and GitHub put me at #9 trending developer of the month right beside Garry Tan (#10) and Poteto (#11).
+[unstyled] HACKS
+[unordered-list-item] Install Compound Engineering: /plugin marketplace add EveryInc/compound-engineering-plugin.
+[unordered-list-item] Every idea, screenshot, or bug URL: /ce-plan, have a different model review the plan (I use Codex, though Gemini reviewing Claude or Claude reviewing Gemini works too), skim nothing, then run /ce-work.
+[unordered-list-item] Turn every repeated annoyance into a reusable skill - T3 automatically shares your Claude Code skills across Gemini Neon and Codex.
+[unordered-list-item] Ask inline for a TL;DR or ELI5 instead of opening the markdown file or a code editor.
+[header-two] 6. Headroom + CCSwap: Pool Every Subscription and Block Overage
+[unstyled] When you run parallel threads across Claude, Gemini, Codex, Grok, Cursor, and Copilot, hitting a surprise rate limit ruins your flow.
+[unstyled] First, put every meter in your Mac menu bar with Headroom by Kyle Zantos. Here is my live menu bar right now (accounts labeled Work and Personal) showing two Claude Ultra accounts, Codex Pro, Grok, Cursor Ultra, two Antigravity / Gemini accounts with monthly GPU credit meters (I submitted a PR to Headroom to add those), and Copilot. Notice my Personal Claude account sitting at 0% weekly and 100% Fable - visual proof of the Fable fear in section 3.
+[atomic]  
+[unstyled] Second, stop manually switching accounts when one hits zero. I run ccswap wired directly into T3's provider binary paths so every new Claude or Antigravity session auto-picks whichever account has quota left and resets soonest.
+[unstyled] I liked ccswap enough that I have submitted eight PRs into it: installing ccswap auto as a launchd background service, consume-first weekly reset ranking, auto-switching Antigravity logins, concurrency leases, and a loopback guard proxy (PR #88) that sits on http://127.0.0.1:8318 and blocks paid extra usage from ever firing by accident.
+[unstyled] My actual T3 wrapper scripts (~/.t3/userdata/settings.json points claudeAgent and antigravity at these):
+[atomic]  
+[atomic]  
+[unstyled] HACKS
+[unordered-list-item] Install Headroom so every weekly meter and GPU credit balance lives in your menu bar.
+[unordered-list-item] Pool multiple Claude or Antigravity accounts with ccswap and point T3's binaryPath at a thin ccswap run --auto-pick --fail-closed wrapper.
+[unordered-list-item] Run ccswap auto --install-service so switching survives reboots without keeping a terminal open.
+[header-two] 7. iOS Voice Typing, Granola, /last30days Before Meetings (And RIP GOG CLI)
+[unstyled] In June I told you to use Monologue or Wispr Flow on Mac and skip them on iPhone because switching third-party keyboards on iOS was misery.
+[unstyled] Apple never actually fixed that restriction - iOS's custom keyboard sandbox still hard-blocks third-party keyboards from touching the microphone directly. What changed is that developers figured out a clever workaround Apple has not patched yet (keeping a warm background audio session alive over App Groups, or routing mic capture through an embedded WebView inside the keyboard extension), and every competitor copied it. The hack feels magical: proper LLM-powered voice typing now works seamlessly on iPhone right where your cursor is, with zero app-switching circus. Go turn it on today whether you use Granola, Monologue, or Wispr Flow.
+[atomic]  
+[unstyled] As for which one I run: Wispr Flow probably has the best speech model, and I still love Monologue's design and founder Naveen Naidu. I switched to Granola purely to consolidate. Granola is already my favorite AI note-taker and already holds all my meeting context, so having my dictation and meeting memory in one app removes one more thing to manage. Combined with T3 mobile, that is literally how I dictated this article from a lacrosse field.
+[unstyled] Two meeting habits that pay off every single day:
+[unordered-list-item] Before any meeting with any company or person, I run /last30days on them. Walking into a call knowing what people on Reddit, X, YouTube, and HN actually said about that company in the last 30 days beats reading their marketing homepage every time.
+[unordered-list-item] After the meeting, my agents pull the raw Granola transcript via the Printing Press Granola CLI so follow-ups and proposals draft themselves against real context.
+[unstyled] One sad update from October: I used to tell everyone to install GOG CLI (built by Peter Steinberger) for Google Sheets, Docs, Gmail, and Calendar. GOG CLI is shutting down in February, so I can no longer recommend building new workflows around it, which genuinely makes me sad.
+[unstyled] HACKS
+[unordered-list-item] Turn on iOS voice typing inside Granola, Monologue, or Wispr Flow today while Apple's keyboard-sandbox workarounds stay unpatched.
+[unordered-list-item] Run /last30days on every company and person before you get on a call with them.
+[unordered-list-item] Pull raw transcripts via the Printing Press Granola CLI instead of summarizing by hand.
+[header-two] 8. HyperFrames: Steal the Design of Any Video on the Internet
+[unstyled] I still make launch videos and demos in HyperFrames (built by Bin Liu, Jake Moran, and Miguel Ángel at HeyGen), and the trick that takes them from decent to jaw-dropping is ridiculously simple.
+[unstyled] Do not describe motion design from scratch in a prompt. Find any video you love on YouTube or anywhere on the internet - a product launch, an intro to a TV show, a movie title sequence, or a kinetic-typography reel whose pacing or shaders caught your eye. Download it with yt-dlp and drop that MP4 into a folder alongside your repo README and a music track. Then point your agent at the folder with /ce-plan and tell HyperFrames to deeply analyze the reference video - the transitions, color palette, typography rhythm, and beat timing - and build your video inspired by it.
+[unstyled] Here is my recent launch video for Agent Tincan v0.36 + T3 Code MCP Events, built straight in HyperFrames this way:
+[atomic]  
+[unstyled] HACKS
+[unordered-list-item] Grab any video you love from YouTube or the web (a launch video, a TV show intro, a title sequence) with yt-dlp, drop it into one folder with your music and README, and tell /ce-plan to study the reference and build your version in HyperFrames.
+[unordered-list-item] Name the exact elements you love in the reference (the shader gradient, the chat bubbles, the beat cuts) so the agent nails the one-shot.
+[header-two] 9. Sharing Plans and Visual Docs With Colleagues: Spacefast
+[unstyled] Disclaimer: I am a board advisor to Automattic, and I have switched to Spacefast (built by Batuhan İçöz) for quick agentic hosting.
+[unstyled] In June I used Proof to share markdown plans with colleagues. Now, whenever I need to hand a non-terminal teammate a plan, a visual review checklist, an interactive mockup, or a quick microsite, I just tell my agent to build an HTML page and publish it to Spacefast.
+[unstyled] Two modes I use constantly:
+[unordered-list-item] Public one-command pages when I want something live in seconds (like tincan-v035.space.fast).
+[unordered-list-item] Private pages for internal work: spacefast publish ./site --access private locks the bare URL behind a 403, and spacefast share link create hands you a single revocable viewer link you can text to a colleague or editor. Literally yesterday I had my agent build a 22-item visual video-edit checklist with annotated red-box screenshots, publish it privately to Spacefast, and hand me the link to text my podcast editor - zero servers, zero logins, zero pasting ugly markdown into Slack.
+[atomic]  
+[unstyled] HACKS
+[unordered-list-item] Stop pasting raw markdown plans into Slack. Have your agent turn the plan or visual notes into a clean HTML page and run spacefast publish --access private plus spacefast share link create.
+[header-two] 10. Your Prompts Should Feel a Little Delusional
+[unstyled] "your prompts should feel a little delusional" - Poteto nailed the biggest bottleneck in December in one post:
+[atomic]  
+[unstyled] Four ways I started pushing prompts into delusional territory this month:
+[unordered-list-item] Batch 12 unrelated overnight projects before bed. You do not need all 12 to ship. If two create real value by morning, you win.
+[unordered-list-item] Throw away "old LLM" code and rewrite from scratch overnight. My unreleased Agent Notes Mac and iOS app felt bloated after 127 days, so at 3 AM I dropped one messy voice prompt telling Neon to study T3's sync architecture, pull in a design skill, and rewrite the whole app cleanly in Rust while I slept.
+[unordered-list-item] Spend the $200/month in NVIDIA GPU credits included with Google AI Ultra. Almost nobody uses these. I told Neon to train a PR merge-probability classifier across my past open source PRs, and then I pointed it at unsolved math. It broke four published Fast Matrix Multiplication records and cracked a 20-year-old open combinatorics problem (a Binary Legendre Pair of length 195, cutting the unsolved list below 200 from 10 to 9). Ruling out symmetry rooms across the other nine lengths cost $6.90.
+[unordered-list-item] Meta-prompt stuck agents from a second window. When a long-running thread goes sideways, screenshot it, paste the screenshot into a fresh T3 thread with context, and ask that second agent to rewrite the instructions for the first one.
+[unstyled] HACKS
+[unordered-list-item] Before bed, kick off an ambitious build you assume is too big for one night. Start it with /ce-plan and let it cook.
+[unordered-list-item] If you pay for Google AI Ultra, check your included monthly GPU credits and put them to work on training or search jobs.
+[unordered-list-item] Stuck thread? Screenshot it into a second window and have a fresh agent rewrite the prompt.
+[header-two] 11. Instinct vs T3 Mobile, Plus Agent Tincan and Agent Cookie
+[unstyled] In October, Instinct was my undisputed #1 personal agent. It asks the fewest questions, goes through walls, and lives right in iMessage. It is still the most aggressive standalone personal agent I use, and my wife literally lives on it.
+[unstyled] I audited my Instinct iMessage history before and after I switched to T3 Code to see what really changed. Before T3, I texted Instinct about 21 times a day on average, regularly crossing 140 messages a week. Once T3 mobile clicked, my Instinct volume dropped by roughly two-thirds over the last two weeks down to 49 messages a week.
+[unstyled] The reason surprised me: I am starting to use T3 Code like a personal agent. Because the mobile app is so good and connects straight to my Mac at home, T3 has way more access than a cloud personal agent does. It can reach my local files, my browser, 1Password over Touch ID, Granola, and every skill I have ever written.
+[unstyled] Where Instinct still wins is zero-friction iMessage errands on the go: digging through Booking.com or Airbnb for old travel receipts, emailing a hotel, adding a quick calendar event, setting a two-hour reminder, or filling out an annoying web form.
+[unstyled] And two open source tools I built sit underneath all of this and glue the whole setup together over Tailscale:
+[unordered-list-item] Agent Tincan (v0.36) lets every agent hire every other agent. With MCP Events, T3 Code joined the mesh in both directions: instead of polling, a teammate rings the doorbell the instant it finishes and wakes your T3 thread right back up. Text Instinct in iMessage to kick off a T3 thread, or have T3 ask Grok Bot for live X data mid-run.
+[unordered-list-item] Agent Cookie solves the boring failure mode that kills almost every cloud agent: getting logged out. It securely syncs your real browser sessions and environment files across your Macs and cloud bots over Tailscale so remote agents stay signed in without pasting passwords.
+[unstyled] HACKS
+[unordered-list-item] Start with Instinct for zero-setup iMessage errands, and route errands that touch your home Mac files or skills straight to T3 mobile.
+[unordered-list-item] Wire T3 Code into your mesh with Agent Tincan v0.36 (tincan t3 auth --full-access, tincan t3 install, tincan t3 serve) and keep sessions synced with Agent Cookie.
+[header-two] 12. Grok Bot Four Months Later (And Fix the Tools That Annoy You)
+[unstyled] In August I published Every Grok Bot Hack I Know and split my early roster into real jobs and experiments. Four months later, most of the one-off experiments faded out, and a tight core survived. To audit what still runs, this T3 thread pinged Grok Bot over Agent Tincan and MCP Events, and Grok Bot woke this thread back up with the receipts:
+[unordered-list-item] Dr. Eggbot (Poteto's bot-builder) replaced my manual Bot Manager. I use it to create and tune every new Grok Bot now instead of writing instructions by hand.
+[unordered-list-item] Always-on VM backbone: Grok Bot hosts my Agent Tincan relay, runs a 15-minute Tailscale keep-alive, stays logged in via Agent Cookie, updates my personal site's X feed weekly, and runs my weekly open-source contributor ranking job.
+[unordered-list-item] Recurring research and utility bots: weekly /last30days digests, a daily 8 AM GitHub Trending ELI5/tl;dr bot, Tesla Bot running tesla-pp-cli from Printing Press ("Let me know my wife's ETA to meeting me at school!"), GranolaBoy for on-demand Q&A across my meeting archive, a Warriors season-ticket playbook bot, and a social media automation setup for an unannounced project.
+[unstyled] Where I actually land on bots in December: I love Grok Bot, and I am still not fully convinced on autonomous bots in general. I am still figuring out T3 scheduled tasks too. Do I want always-on bots living in Grok Bot, or inside T3 Code, or mostly on-demand threads I steer from my phone? Still TBD. Right now Grok Bot wins as the always-on cloud VM and relay host, and T3 wins for everything I actively drive.
+[unstyled] One last workflow habit that compounds everything above: fix the open source tools that annoy you the same hour they annoy you. Wanted GPU credits in my menu bar? Opened a PR to Headroom. Hit multi-account limits and accidental extra usage? Opened eight PRs to ccswap. Neon refused a CAPTCHA in Ardia? Opened PR #6818 from my phone. Wanted one-tap mobile voice send and idle desktop auto-updates in T3? Opened PRs straight into T3 Code. Treat friction in your daily driver as a five-minute /ce-plan thread and fix it before you move on.
+[unstyled] HACKS
+[unordered-list-item] Use Dr. Eggbot inside Grok Bot to build and tighten every new bot, and pause any routine that just adds noise.
+[unordered-list-item] Next time an open source tool you rely on annoys you, paste the repo URL into T3 with /ce-plan and open the PR yourself.
+[header-two] 13. Dangerously Skip Permissions (And 1Password CLI Over Touch ID)
+[unstyled] If you run five or six parallel threads and any of them stops to ask "May I run ls?", your whole day grinds to a halt. The annoying part in December is that Claude Code, Gemini Neon (Antigravity CLI), and Codex all configure unattended permissions completely differently. Here are the exact configs I actually run on my Mac.
+[unstyled] Claude Code (~/.claude/settings.json):
+[atomic]  
+[unstyled] Or per session from a terminal: claude --dangerously-skip-permissions.
+[unstyled] Gemini Neon / Antigravity CLI (~/.gemini/antigravity-cli/settings.json):
+[atomic]  
+[unstyled] Or per session from a terminal: agy --dangerously-skip-permissions (and inside T3 Code, set your thread runtime mode to full-access).
+[unstyled] Codex (~/.codex/config.toml):
+[atomic]  
+[unstyled] Or per session from a terminal: codex --dangerously-bypass-approvals-and-sandbox.
+[unstyled] The obvious question when you turn off every permission prompt is how you keep passwords and API keys safe without pasting secrets into chat or scattering plaintext .env files across your disk. Wire 1Password CLI straight to T3 Code over Touch ID. Install it with brew install --cask 1password-cli, turn on 1Password -> Settings -> Developer -> Integrate with 1Password CLI, and whenever an agent needs a credential via op read or op run, macOS pops up a native Touch ID prompt and you approve with one fingerprint tap.
+[atomic]  
+[unstyled] And so your Mac never falls asleep mid-run while you are away on T3 mobile:
+[atomic]  
+[unstyled] HACKS
+[unordered-list-item] Paste the three config blocks above into your agent and tell it to apply them for Claude Code, Antigravity (Neon), and Codex without overwriting your existing hooks or settings.
+[unordered-list-item] Install 1Password CLI (brew install --cask 1password-cli) and enable Developer -> Integrate with 1Password CLI so agents request secrets over Touch ID instead of storing plaintext keys.
+[unordered-list-item] Run sudo pmset -a disablesleep 1 so your home Mac stays awake when you steer threads from your phone.
+[header-two] 14. AI Psychosis Is Still Real
+[unstyled] In June I wrote about AI psychosis: building with agents is the greatest video game ever made, and the loop is that addictive. I have friends I genuinely worry about - they are so lit up by being able to build anything that they do nothing else, crank out project after project, launch, and end up with zero users. (And that is okay - I have launched plenty of things with no users too.)
+[unstyled] Six months later, putting your entire engineering rig in your pocket on T3 mobile pours gasoline on that exact loop. Because you can work from anywhere, you start creating even more. You kick off a build from the kitchen, steer a PR from a lacrosse sideline, or wake up at 3 AM and rewrite an entire app in Rust before sunrise.
+[unstyled] Building just went to zero friction. Finding users did not. If you want an audience, it is still the old grind of posting into the ether until one person notices, then ten, then a hundred. Nobody starts at thousands. Be honest with yourself about whether you are building because real users want it or just because the video game feels incredible - both answers are fine, as long as you do not confuse shipping ten times as much stuff with building something people actually use.
+[unstyled] HACKS
+[unordered-list-item] Before kicking off build #12 from your phone, ask whether you are solving a real user problem or just scratching the itch to build.
+[unordered-list-item] Treat distribution with the same intensity you give your agent loops - building is effortless now, getting users is still the hard part.
+[header-two] The Copy-Paste Kit
+[unstyled] Everything new in December you can paste straight into your agent:
+[unstyled] Compound Engineering (still rule number one, with another model reviewing every plan):
+[atomic]  
+[unstyled] Dangerously skip permissions across Claude Code, Gemini Neon (agy), and Codex:
+[atomic]  
+[atomic]  
+[atomic]  
+[unstyled] Background computer use + browser stack (cua-driver + Ardia or OpenCode browse):
+[atomic]  
+[unstyled] T3 Code multi-account pooling wrapper with ccswap:
+[atomic]  
+[unstyled] Private plan/doc hosting with Spacefast:
+[atomic]  
+[unstyled] Wire T3 Code into your personal agent mesh with Agent Tincan v0.36:
+[atomic]  
+[header-two] How This Article Was Written
+[unstyled] I dictated a messy voice dump into T3 mobile from a lacrosse field using Granola's iOS voice typing. No laptop. Gemini 4 Neon audited my recent X posts in Ardia, checked my Instinct iMessage habits before and after T3, verified every CLI flag and settings file on my Mac, pinged Grok Bot over Agent Tincan and MCP Events so Grok Bot could audit its own VM and wake this thread back up, captured and redacted my live Headroom menu bar, pulled the Chanukah Keynote showcase straight from the deck, and staged the draft directly into X Articles.
+[unstyled] Zero text editors opened. Zero lines of code read. Copy this whole article, paste it into your agent, and tell it to set up everything it can.
