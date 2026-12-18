@@ -86,6 +86,7 @@ Files: `skills/poteto-mode/{SKILL.md,models.md,companions.md,LICENSE-pstack}`, `
 | 31 | "Starting any agent, whether a Task subagent or a Project worker" | "whether a native subagent or a T3 Code thread"; PR `## Why` → commit message | platform |
 | 32 | Task defaults, `-fast` slugs, Gemini caps, slug-rejection chain, `# defaults: 3` | models from `models.md`; Fable exception and xhigh cap kept; a failed model → the role's next eligible model | platform + decided (2026-11-18, Q1) |
 | 33 | Triggers: deslop, no-comments, control skills, Babysit/Shipping, bot reviews | coding-standards, verify, release, "Reviewer comments → judge each on its merits" | inferred (rows 7-12 in short form) |
+| 34 | (none) | Non-negotiable: a finished plan is reviewed before implementation by a model excluded under `models.md` Eligibility (it wrote none of the plan), for gaps, missing invariants and over-building, then tightened | decided (2026-12-18, Gabriel's agent-hacks pick R2, from Matt Van Horn's "a different model reviewing every plan"; placed in SKILL.md so Feature, Bug fix and unattended runs all get it) |
 
 Inferred count: 14 (#2, 5, 6, 9, 10, 11, 12, 13, 14, 16, 17, 20, 26, 27).
 
@@ -454,3 +455,4 @@ Decided by Advait after an evaluation comparing `gemini-4-neon` (`xhigh`), Antig
 
 - No Antigravity: every `gemini-4-neon` role runs on Claude Opus 5.5, and `gpt-6.2-sol`/`gpt-6.2-astra` are the installed Codex `gpt-6-sol`/`gpt-6-astra`. Edited in `poteto-mode/models.md`, `poteto-mode/SKILL.md` (Match the model to the job) and `orchestrate/SKILL.md` (provider flags). Keep these through every upstream replay.
 - Gabriel's own skills live here too (2026-12-10): `boost-prompt`, `cut`, `end-session` and `reorganize-files`, moved from github.com/lunaman81/claude-skills so they install everywhere Poteto does (Mac, MacBooks, cloud). They are not from pstack and have no row in `upstream.tsv`, so an upstream replay never touches them. They are listed in `poteto-set.txt` so `install.sh` links them. Edit them here; the old repo is frozen with a pointer.
+- Plan review before building (2026-12-18): `poteto-mode/SKILL.md` Non-negotiables gains the plan-review trigger, row 34 above. Keep it through every upstream replay.
