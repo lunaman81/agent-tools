@@ -155,7 +155,7 @@ Run by the main session, after the subagent's report and before §6. Its finding
 
 1. **What's new.** List models and tools released or updated in the last 30 days that could replace a part of the setup: a `models.md` role, a T3 Code provider, the browser, computer use, usage meters, voice, a skill. Sources: `/last30days` on "AI coding agents" plus the providers' release notes. Each with a link and its release date.
 2. **Test the top one or two.** Run each on one real task from the last month next to what the setup uses now, same prompt and same check. Record both results. A tool that needs money, a sign-in or an install only Gabriel can do is not tested: it becomes one card in §6.
-3. **Name what to drop.** For each part of the setup, count its use in the last 30 days (skill invocations from `~/.claude/history.jsonl`, MCP calls in transcripts, scheduled jobs that ran). Name what had zero use or lost a test in step 2. "Nothing to drop" is a valid answer only with the counts that show it.
+3. **Name what to drop.** For each part of the setup, count its use in the last 30 days (skill and MCP tool calls in the session transcripts `~/.claude/projects/*/*.jsonl`, since T3 Code chats never reach `~/.claude/history.jsonl`; scheduled jobs that ran). Name what had zero use or lost a test in step 2. "Nothing to drop" is a valid answer only with the counts that show it.
 
 Dropping and switching follow §6: nothing changes without Gabriel's go.
 

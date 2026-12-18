@@ -49,6 +49,7 @@ Write the new instructions as if starting the job today, at most 15 lines:
 
 - **Dry run:** show the diagnosis and the rewrite, send nothing, and stop.
 - **Thread found:** `t3_thread_send` with the rewrite. Use `mode: "restart"` if it is mid-turn in the loop, so the bad turn stops; `mode: "auto"` if it is idle. Read the thread again to confirm it took the new instructions.
+- **The thread itself is the blocker** (its tools or sign-ins cannot reach what the job needs, so a restart would hit the same wall): start a new thread with the rewrite instead (`t3_thread_launch`, same project), and say so.
 - **Thread on another machine or not found:** give Gabriel the rewrite as one copy-ready block to paste there.
 
 ## 5. Reply
