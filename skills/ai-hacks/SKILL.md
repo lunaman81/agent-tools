@@ -1,19 +1,19 @@
 ---
-name: adopt-tips
+name: ai-hacks
 description: >-
   Turns an article, X post, thread or video transcript full of tips, hacks or
   setup advice into a pre-sorted Do it / Maybe / Skip board Gabriel moves cards
   on, then a requirements plan that /poteto-mode builds. Use when he shares a
   link and says "which of these should I do", "set these up", "go through these
-  hacks", "pick from this article" or "/adopt-tips". Not for a single tip or a
+  hacks", "pick from this article", "AI hacks" or "/ai-hacks". Not for a single tip or a
   verdict on one named tool.
 ---
 
-# Adopt tips
+# AI hacks
 
 From a link to a plan /poteto-mode can build. Gabriel decides four things: the layout, the sorting rules, his picks, and where it lives. You do the rest. Every ask is a button card.
 
-Make the task-list Claude Doc ("<source>: adopt tips") before step 1 and tick it after each step, per global CLAUDE.md section 6.
+Make the task-list Claude Doc ("<source>: AI hacks") before step 1 and tick it after each step, per global CLAUDE.md section 6.
 
 ## 1. Get the whole source
 
