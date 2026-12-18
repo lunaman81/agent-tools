@@ -4,6 +4,10 @@
 # Replaces only what it owns: symlinks into this repository and the marked Codex role block it wrote.
 # Usage: install.sh [--check]   (--check reports what would change and exits 1 if anything would)
 set -euo pipefail
+# macOS ships a realpath without -m; use Homebrew's GNU one when it is installed.
+for g in /opt/homebrew/opt/coreutils/libexec/gnubin /usr/local/opt/coreutils/libexec/gnubin; do
+  [ -d "$g" ] && PATH="$g:$PATH"
+done
 
 here="$(cd "$(dirname "$0")/.." && pwd -P)"
 tools="$(git -C "$here" rev-parse --show-toplevel)"
