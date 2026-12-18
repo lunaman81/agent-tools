@@ -1,0 +1,79 @@
+{
+  "area": "code",
+  "title": "Code",
+  "way_in": "Steal keys from your code",
+  "order": 8,
+  "why": "Whoever gets into your code account can change your product for every customer, or take the keys stored in it.",
+  "applies_question": "Do you write or host software (for example on GitHub)?",
+  "checks": [
+    {
+      "id": "CODE-01",
+      "title": "Your code account needs a passkey or physical key to sign in",
+      "weight": "critical",
+      "how": "browser",
+      "check": "Open github.com/settings/security while signed in and read, without changing: which two-step methods are set up (passkeys, security keys, authenticator app, text message) and whether recovery codes were saved. Repeat for any other code-hosting account.",
+      "pass": "A passkey or physical key is set up AND text message is not a sign-in step.",
+      "fix": "Add a passkey on your laptop and phone, remove text messages as a sign-in step, and store the recovery codes with your important papers.",
+      "do": "Add a passkey to your code account",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://www.cisa.gov/resources-tools/resources/mobile-communications-best-practice-guidance"
+    },
+    {
+      "id": "CODE-02",
+      "title": "No passwords or keys are saved inside your code or its history",
+      "weight": "critical",
+      "how": "auto",
+      "check": "Run only if xcode-select -p succeeds (otherwise git offers an install). Find projects: find ~ -maxdepth 4 -name .git -type d -not -path '*/node_modules/*' 2>/dev/null. It can end with an error because some folders cannot be read; say so in the evidence. For each project, first see whose work it is: git -C <repo> rev-list --all --count, and the same with --author=\"$(git -C <repo> config user.email)\". No commits by the person: it is a copy of someone else's public tool, whose tests are full of sample keys, so skip it and list it as skipped. Fewer than half the commits by the person: scan only their own commits: git -C <repo> -c core.pager=cat -c core.fsmonitor=false log -p --all --no-ext-diff --no-textconv --author=<their email> | <count>. Otherwise scan every stored version once, which is fast even on a large project (git log -p on a 175 MB project never finished; this took 12 seconds): git -C <repo> -c core.fsmonitor=false cat-file --batch-all-objects --batch-check='%(objectname) %(objecttype) %(objectsize)' | awk '$2==\"blob\" && $3<2000000{print $1}' | git -C <repo> -c core.fsmonitor=false cat-file --batch | <count>. <count> is: grep -A1 -E -e 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}' -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' | grep -cE -e 'ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|sk_live_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}' -e '^[+-]?[A-Za-z0-9+/=]{40,}$' . It counts known key shapes, and a private-key header only when a key body follows it. The -c and --no- flags stop a project's own settings from starting a program. Print the project path and the count only; never print a matching line and never test a found key against any service. Ask whether the person commits under any other email. Note which projects with hits are public (see CODE-04).",
+      "guided": "There is no settings page for this. Ask whoever writes the code: was a password or key ever typed into a code file, even one deleted later?",
+      "pass": "Zero keys or passwords found in any project's files or history.",
+      "fix": "Treat every key found as stolen: replace it at the service it belongs to, then keep keys out of the code from now on. Deleting the file is not enough, because the history keeps it.",
+      "do": "Replace every key found in your code",
+      "minutes": 30,
+      "who": "you",
+      "source": "https://github.com/gitleaks/gitleaks"
+    },
+    {
+      "id": "CODE-03",
+      "title": "Access keys to your code are narrow and expire",
+      "weight": "high",
+      "how": "browser",
+      "check": "Read without changing: github.com/settings/tokens (classic tokens), github.com/settings/personal-access-tokens (fine-grained tokens) and github.com/settings/applications (authorized apps). List each token's name, scopes, expiry and last use. Fail on a classic token with no expiry, write access where read would do, or any app the person does not recognise.",
+      "pass": "No access key lasts forever, each one reaches only the projects and actions it needs, and every connected app is one you recognise.",
+      "fix": "Delete keys and apps you don't use, and replace broad never-expiring keys with narrow ones that expire.",
+      "do": "Delete unused code access keys and make the rest expire",
+      "minutes": 10,
+      "who": "agent",
+      "source": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+    },
+    {
+      "id": "CODE-04",
+      "title": "Only projects meant to be public are public",
+      "weight": "high",
+      "how": "auto",
+      "check": "If the gh tool is signed in: gh repo list --limit 200 --json name,visibility for the person, then for each organisation from gh api user/orgs. List the public ones by name. Without gh, use the guided route.",
+      "pass": "Every public project is one you meant to share with the world.",
+      "fix": "Make any project that should not be public private, and replace any key that was ever in it.",
+      "do": "Make private any project that should not be public",
+      "minutes": 5,
+      "who": "agent",
+      "source": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+      "guided": "While signed in, open the person's repository list on GitHub (and each organisation they own) and filter to Public. Ask about each public project: is it meant to be open to everyone?",
+      "then_ask": "These projects are open to everyone: <names>. Are all of them meant to be public?"
+    },
+    {
+      "id": "CODE-05",
+      "title": "You get warned when code you rely on has a known hole",
+      "weight": "medium",
+      "how": "auto",
+      "check": "If the gh tool is signed in: for each project that is not archived, in the person's account and each organisation, gh api -i repos/<owner>/<name>/vulnerability-alerts. A 204 reply means alerts are on, a 404 means off. Count on and off. Without gh, use the guided route.",
+      "pass": "Alerts are on for every project that ships to customers, and no serious alert has sat open for months.",
+      "fix": "Turn on GitHub's security alerts for the outside code each project uses, then fix the serious ones first.",
+      "do": "Turn on warnings for known holes in code you use",
+      "minutes": 10,
+      "who": "agent",
+      "source": "https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts",
+      "guided": "For each project that ships to customers, open its Settings > Code security page on GitHub and read whether Dependabot alerts are on. Note how many open alerts are listed under Security."
+    }
+  ]
+}

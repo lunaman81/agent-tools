@@ -1,0 +1,90 @@
+{
+  "area": "emergency",
+  "title": "Emergency readiness",
+  "way_in": "Leave you locked out for good",
+  "order": 12,
+  "why": "When something goes wrong, or you can't help, your family needs to know what to do and how to get back in.",
+  "applies_question": null,
+  "checks": [
+    {
+      "id": "EMERG-01",
+      "title": "Someone you trust can open your password manager if you can't",
+      "weight": "critical",
+      "how": "ask",
+      "check": "Ask: Which password manager do you use? Have you named someone who can get in if you are badly hurt or die (Bitwarden: Emergency Access; 1Password Families: a second organizer)? Has that person accepted, and do they know they are named? In Bitwarden, what waiting period did you set? Record the person's name and the waiting period, never a password. If there is no password manager, mark fail. Apple's Legacy Contact does not pass on passwords, so this is the only route to them.",
+      "pass": "An emergency-access person or second organizer is set up, has accepted, and knows what to do. Where there is a waiting period, it is long enough that you could refuse a request you did not expect.",
+      "fix": "In Bitwarden, add an emergency contact with a waiting period you could notice and refuse in time. In 1Password Families, make a second trusted adult an organizer. Then tell that person what to do.",
+      "do": "Give one trusted person emergency access to your password manager",
+      "minutes": 15,
+      "who": "you",
+      "source": "https://bitwarden.com/help/emergency-access/"
+    },
+    {
+      "id": "EMERG-02",
+      "title": "Your files and photos are backed up, and you have tested getting one back",
+      "weight": "critical",
+      "how": "auto",
+      "check": "Look only. tmutil destinationinfo. Only if it lists a destination, run tmutil latestbackup; after 'No destinations configured.' skip it, because it then fails with 'Failed to mount backup destination', an error, not a permission prompt. If tmutil asks for permission, use the guided route. Other backups: ls /Applications | grep -iE 'Backblaze|Arq|CrashPlan|Carbonite|IDrive|Carbon Copy Cloner|SuperDuper'. For Backblaze, read the date of the last finished backup (look-only): grep -oE 'datetime=\"[0-9]{8}' /Library/Backblaze.bzpkg/bzdata/bzreports/bzstat_lastbackupcompleted.xml (the 8 digits are year, month, day). For any other backup app, ask the person to read the last backup date in the app. A cloud backup counts the same as Time Machine.",
+      "guided": "Open System Settings > General > Time Machine. It shows the backup disk and the date of the last backup. If you use a cloud backup such as Backblaze, open its app and read the date of the last backup.",
+      "then_ask": "When did you last bring back a file from your backup to prove it works, and are the photos on your phone backed up too?",
+      "pass": "A backup finished in the last 7 days, a file has been brought back from it in the last 12 months, and phone photos are backed up as well.",
+      "fix": "Plug in a backup drive and turn on Time Machine, or use a cloud backup such as Backblaze, then bring back one file to prove it works. Repeat that test once a year.",
+      "do": "Bring one file back from backup to prove it works",
+      "minutes": 30,
+      "who": "you",
+      "source": "https://www.ubs.com/us/en/wealth-management/our-solutions/private-wealth-management/family-office-solutions/quarterlies/family-office-cybersecurity.html"
+    },
+    {
+      "id": "EMERG-03",
+      "title": "Recovery codes for your main accounts are on paper in one safe place",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask: For your main email, your Apple account and your password manager, where are the backup codes, recovery key or Emergency Kit kept? Record the place, never the codes. Bad answers: inside the same email they unlock, a screenshot in Photos, or nowhere.",
+      "pass": "The codes or kits for all three are printed, kept together in one safe place offline, and not only inside the accounts they unlock.",
+      "fix": "Print the backup codes for your email, your Apple recovery key if you use one, and your password manager's Emergency Kit. Keep them together with your important papers.",
+      "do": "Print your main recovery codes and keep them together",
+      "minutes": 20,
+      "who": "you",
+      "source": "https://support.1password.com/family-recovery-plan/"
+    },
+    {
+      "id": "EMERG-04",
+      "title": "A printed emergency page at home says who to call first",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask: If you could not be reached and someone at home had a scam, a hacked account or a lost phone, is there a printed page with your bank's fraud number, your phone company's number, the elder fraud hotline, and the first steps from reference/playbooks.md? Does another adult at home know where it is?",
+      "pass": "A printed page exists at home, was updated in the last 12 months, and another adult can say where it is.",
+      "fix": "I'll draft a one-page emergency sheet from the playbooks. You add your bank's and phone company's numbers, print it and show the family where it lives.",
+      "do": "Print a one-page emergency sheet for home",
+      "minutes": 20,
+      "who": "agent",
+      "source": "https://github.com/digital-estate-inventory/digital-estate-inventory/blob/HEAD/SKILL.md"
+    },
+    {
+      "id": "EMERG-05",
+      "title": "A second trusted person knows where everything is kept",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask: Is there one person besides you (spouse, sibling, close friend or lawyer) who knows where to find the emergency page, the recovery codes, your will or important papers, and a list of your accounts (banks, email, phone, business)? Does that list say where things are kept, with no passwords in it? Record the person's role and where the list is, never its contents.",
+      "pass": "A named person knows where everything is, and a written list of accounts says where each one's keys are kept and who to contact, with no passwords or codes in it. Reviewed in the last 12 months.",
+      "fix": "I'll ask you a few questions and write a short list of your accounts and where the keys to each are kept, never the passwords. Then walk one trusted person through where it lives.",
+      "do": "Show one trusted person where everything is kept",
+      "minutes": 45,
+      "who": "agent",
+      "source": "https://github.com/digital-estate-inventory/digital-estate-inventory/blob/HEAD/SKILL.md"
+    },
+    {
+      "id": "EMERG-06",
+      "title": "Your Apple and Google accounts pass to someone you chose",
+      "weight": "medium",
+      "how": "browser",
+      "check": "On the Mac, open System Settings > [your name] > Sign-In & Security and look for Legacy Contact; read without changing. For Google, read Inactive Account Manager (explained at support.google.com/accounts/answer/3036546). Ask: Does each legacy contact have their access key somewhere they can find it? If the person has no Apple or no Google account, mark that half as not applying.",
+      "pass": "Apple: at least one Legacy Contact, with the access key saved where they can find it. Google: Inactive Account Manager is on with at least one trusted contact.",
+      "fix": "Add a Legacy Contact in your Apple account settings and give them the access key. In Google, turn on Inactive Account Manager and name a trusted contact. Apple keeps the account for three years after the first request, then deletes it, and Apple cannot replace a lost key.",
+      "do": "Name who inherits your Apple and Google accounts",
+      "minutes": 15,
+      "who": "you",
+      "source": "https://support.apple.com/en-us/102631"
+    }
+  ]
+}

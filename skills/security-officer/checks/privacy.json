@@ -1,0 +1,91 @@
+{
+  "area": "privacy",
+  "title": "What strangers can find",
+  "way_in": "Find your home and family online",
+  "order": 11,
+  "why": "Your home address, phone number and voice online let a stranger find your house or fake a call from you.",
+  "applies_question": null,
+  "checks": [
+    {
+      "id": "PRIVACY-01",
+      "title": "People-search websites don't show your home address or phone number",
+      "weight": "high",
+      "how": "ask",
+      "applies_question": "Do you live in the United States?",
+      "check": "First say: looking up your own name on these sites tells them someone searched for you. Go on only if the person agrees. The person searches, not the agent. Ask them to search their own name and city on the sites Consumer Reports tested, starting with the hardest to clear: CheckPeople, PublicDataUSA, Intelius, then Spokeo, Whitepages, BeenVerified, PeopleFinders, Radaris, Nuwber, MyLife. Ask: Does any listing show your current home address or mobile number? Have removals been filed, and when? Do you pay a removal service, and which one?",
+      "pass": "No listing the person checked shows their current home address or mobile number, OR removal requests went in within the last 4 months and a re-check is booked.",
+      "fix": "Ask each site to remove you yourself (it worked best in Consumer Reports' test, about 70% gone), or pay EasyOptOuts ($19.99 a year in 2024, 65% gone) or Optery (68% gone). Skip Confidently and ReputationDefender, which removed almost nothing. Check again every few months, because listings can come back.",
+      "do": "Ask people-search sites to remove your address",
+      "minutes": 90,
+      "who": "you",
+      "source": "https://innovation.consumerreports.org/Data-Defense_-Evaluating-People-Search-Site-Removal-Services-.pdf"
+    },
+    {
+      "id": "PRIVACY-02",
+      "title": "Strangers can't see your home, children or travel on social media",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask the person to look at each social account they use from a browser where they are signed out, or to ask a friend who does not follow them. Ask: Can a stranger see your home address or street, photos of the outside of your house, your children's full names or school, or where you are travelling right now?",
+      "pass": "Each account is private, or its public posts show none of: home address or street, the outside of the house, children's full names or school, trips while they are happening.",
+      "fix": "Set each account to private, as the FBI advises, and hide or delete old posts that show your home, your children's school or a trip in progress. Share trip photos after you are home.",
+      "do": "Make your social accounts private",
+      "minutes": 30,
+      "who": "you",
+      "source": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+      "id": "PRIVACY-03",
+      "title": "Few clips of your family's voices and faces are public",
+      "weight": "medium",
+      "how": "ask",
+      "check": "Ask: Are there public videos or recordings of you or your children talking (public social videos, YouTube, podcasts)? Which are needed for work and which are personal? Does the family have a safe word (FAMILY-03)?",
+      "pass": "Personal videos of the person and their children are private or taken down, public recordings are limited to what work needs, AND the family has a safe word, because no one can remove every clip.",
+      "fix": "Make personal video accounts private and remove old public clips you don't need. Where your voice has to stay public for work, the family safe word is your protection against a faked call.",
+      "do": "Make family video accounts private",
+      "minutes": 20,
+      "who": "you",
+      "source": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+      "id": "PRIVACY-04",
+      "title": "Google tells you when your home address or phone shows up in search",
+      "weight": "medium",
+      "how": "browser",
+      "check": "With the person signed in to their own Google account, open Google's 'Results about you' (explained at support.google.com/websearch/answer/12719076). Read, without changing: is it set up, which contact details it watches, are alerts on, and are any results waiting for review? It is offered to adults in some countries only; if it is not offered, mark the check as not applying.",
+      "pass": "Set up with the person's home address, phone number and email, alerts on, and removal requested for every result that shows them.",
+      "fix": "Turn on 'Results about you', add your contact details, switch on alerts and ask Google to remove every result it finds. This hides them from Google search; the original page still exists, so the people-search removals still matter.",
+      "do": "Turn on Google's alerts for your address and phone",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://support.google.com/websearch/answer/12719076"
+    },
+    {
+      "id": "PRIVACY-05",
+      "title": "You used California's free one-step request to data brokers",
+      "weight": "medium",
+      "how": "ask",
+      "applies_question": "Do you live in California?",
+      "check": "Ask: Have you submitted a request through California's DROP at privacy.ca.gov/drop? When? Record the date, not the DROP ID.",
+      "pass": "A DROP request has been submitted for the person (and for each adult in the home who wants one).",
+      "fix": "Submit one free request at privacy.ca.gov/drop. It takes under 10 minutes and goes to over 600 data brokers, who must re-check at least every 45 days. It may not remove people-search listings built from public records, so still do PRIVACY-01.",
+      "do": "Send California's free delete request to data brokers",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://privacy.ca.gov/drop/how-drop-works"
+    },
+    {
+      "id": "PRIVACY-06",
+      "title": "You have claimed the Post Office's mail preview for your address",
+      "weight": "low",
+      "how": "ask",
+      "applies_question": "Do you live in the United States?",
+      "check": "Ask: Have you signed up for USPS Informed Delivery at your home address? Has anyone at home had an unexpected letter from USPS saying someone signed up? (unverified: the USPS pages could not be read; this rests on a 2018 Secret Service warning reported by Krebs on Security.)",
+      "pass": "Each adult at the address has signed up for their own Informed Delivery account, and no unexpected sign-up letter has arrived.",
+      "fix": "Sign up for Informed Delivery on the USPS website for your home address, so a thief cannot claim it and see your mail before it arrives. If a sign-up letter arrives that you did not expect, follow its steps to cancel. (unverified)",
+      "do": "Claim the Post Office mail preview for your address",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://krebsonsecurity.com/2018/11/u-s-secret-service-warns-id-thieves-are-abusing-uspss-mail-scanning-service/"
+    }
+  ]
+}

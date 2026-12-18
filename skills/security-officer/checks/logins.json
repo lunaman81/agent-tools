@@ -1,0 +1,103 @@
+{
+  "area": "logins",
+  "title": "Passwords and logins",
+  "way_in": "Use a leaked or reused password",
+  "order": 3,
+  "why": "Most break-ins start with a password that leaked from some other site. Unique passwords and a strong second login step close that door.",
+  "applies_question": null,
+  "checks": [
+    {
+      "id": "LOGIN-01",
+      "title": "A password manager keeps your passwords",
+      "weight": "critical",
+      "how": "ask",
+      "check": "Ask: 'Where do you keep your passwords?' Examples: 1Password, Bitwarden, Apple Passwords, Google Password Manager. Record which one, and whether the important accounts (email, bank, Apple or Google, social media, work tools) are saved in it. Never ask for a password.",
+      "pass": "The person uses one password manager and their important accounts are saved in it.",
+      "fix": "Pick one password manager and save your important accounts in it first. Apple Passwords and Google Password Manager are free; 1Password and Bitwarden have family plans.",
+      "do": "Start using a password manager for important accounts",
+      "minutes": 30,
+      "who": "you",
+      "source": "https://privatebank.jpmorgan.com/nam/en/insights/markets-and-investing/ideas-and-insights/navigating-cyber-and-physical-risks-strategies-for-work-home-and-travel"
+    },
+    {
+      "id": "LOGIN-02",
+      "title": "None of your passwords has leaked or is used twice",
+      "weight": "critical",
+      "how": "ask",
+      "check": "Ask the person to open the manager's health report and read out, or screenshot, the counts only. 1Password: Watchtower (Compromised websites, Vulnerable, Reused, Weak). Bitwarden: web vault > Reports (Exposed, Reused and Weak need a paid plan; Data Breach is free). Apple Passwords: the Security section in the sidebar, with Passwords > Settings > 'Detect Compromised Passwords' on. Google: passwords.google.com/checkup/start. Never record a password or which site it belongs to. These tools check leaks by sending only a short prefix of a scrambled password, never the password.",
+      "pass": "The health report shows no leaked and no reused passwords.",
+      "fix": "Replace every leaked or reused password with a new one the manager makes up, starting with email, bank and Apple or Google.",
+      "do": "Replace every leaked or reused password",
+      "minutes": 60,
+      "who": "you",
+      "source": "https://support.1password.com/watchtower/"
+    },
+    {
+      "id": "LOGIN-03",
+      "title": "Other important accounts have a second login step that isn't a texted code",
+      "weight": "high",
+      "how": "ask",
+      "check": "Covers accounts the other areas don't: the password manager itself, social media, work tools (for example Slack, GitHub, Stripe, payroll), cloud storage, crypto exchanges and the website domain registrar. Email is EMAIL-01, banks are MONEY-01, the Apple Account is PHONE-03. Ask, per account: 'After your password, what is the second step: a texted code, a code from an app, a passkey, a physical key, or nothing?' Confirm on the account's security page where possible.",
+      "pass": "Every account listed has a second login step and none uses a texted code where the site offers anything better. An app prompt or a code from an app counts as half where the site offers a passkey or physical key, and as a pass where it offers nothing stronger.",
+      "fix": "Turn on a passkey where the site offers one, otherwise a code from an app, then remove text messages as a sign-in step.",
+      "do": "Replace texted codes on your other important accounts",
+      "minutes": 30,
+      "who": "you",
+      "source": "https://cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"
+    },
+    {
+      "id": "LOGIN-04",
+      "title": "The password manager itself is locked tight",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask: 'Is your password manager's main password used anywhere else? Is it at least 15 characters, or several words? Does signing in on a new device need a second step?' Never ask for the password. Apple Passwords and Google Password Manager are protected by the Apple or Google account itself; for those, mark this check na, because PHONE-03 and EMAIL-01 cover it.",
+      "pass": "The main password is used nowhere else and is at least 15 characters long, and opening the manager on a new device needs a second step.",
+      "fix": "Change the main password to a long phrase you use nowhere else, and turn on the manager's second login step.",
+      "do": "Give your password manager a long main password",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+      "id": "LOGIN-05",
+      "title": "Backup codes are written down and stored safely, not on your phone or in your email",
+      "weight": "high",
+      "how": "ask",
+      "check": "Ask: 'Where are the backup or recovery codes for your password manager (1Password Emergency Kit, Bitwarden recovery code) and any other account that gave you some?' Email backup codes are EMAIL-03. Record WHERE they are kept, never what they are. Bad answers: inside the same email account, a screenshot in Photos, a note on the phone, or nowhere.",
+      "pass": "The password manager's own emergency sheet or recovery code is on paper and stored offline somewhere safe, and every other account's backup codes are on paper too or kept inside the password manager. Codes kept inside the password manager while its own emergency sheet is not on paper count as half.",
+      "fix": "Print or write down the codes, keep them with your important papers, and delete any copies in email, photos or notes.",
+      "do": "Print your backup codes and keep them on paper",
+      "minutes": 15,
+      "who": "you",
+      "source": "https://support.1password.com/family-recovery-plan/"
+    },
+    {
+      "id": "LOGIN-06",
+      "title": "No passwords are sitting in ordinary files on the computer",
+      "weight": "medium",
+      "how": "auto",
+      "check": "Look-only. List file names; never open, print or copy a file's contents. Run: find \"$HOME/Desktop\" \"$HOME/Documents\" \"$HOME/Downloads\" \"$HOME/Library/Mobile Documents/com~apple~CloudDocs\" -maxdepth 4 -type f \\( -iname '*password*' -o -iname '*passwd*' -o -iname '*credential*' -o -iname '*recovery*' -o -iname '*backup*code*' \\) 2>/dev/null. ('*login*' is left out on purpose: it mostly finds notes with 'login' in the title.)",
+      "guided": "Open Finder, type 'password' in the search box at the top right and choose 'This Mac'. Do the same for 'recovery'. Then look through the Notes app for any note with passwords in it.",
+      "then_ask": "I found these file names: [list them, or say none]. Do any of them, or any note, spreadsheet or document, hold real passwords or recovery codes?",
+      "pass": "No document, spreadsheet, note or exported file holds real passwords or recovery codes. A printed copy kept offline is fine.",
+      "fix": "Move each password into the password manager, then delete the file and empty the Trash.",
+      "do": "Move passwords out of ordinary files into the manager",
+      "minutes": 15,
+      "who": "you",
+      "source": "https://knowledge.workspace.google.com/admin/security/security-checklist-for-small-businesses-1-100-users"
+    },
+    {
+      "id": "LOGIN-07",
+      "title": "Someone you trust can get you back into the password manager",
+      "weight": "medium",
+      "how": "ask",
+      "check": "Ask: 'If you forgot your main password, or were in hospital, who could get you or your family back in?' 1Password Families: is there a second organizer who can start recovery? Bitwarden: is an emergency access contact set, with a waiting period? Apple Passwords: recovery runs through the Apple Account recovery contact (PHONE-03), so mark this check na. Record roles and names, never secrets.",
+      "pass": "A named trusted person can restore access (a second family organizer, or an emergency contact with a waiting period), and the person knows who it is.",
+      "fix": "Add a second organizer in 1Password, or an emergency contact with a waiting period in Bitwarden.",
+      "do": "Name someone who can unlock your password manager for you",
+      "minutes": 10,
+      "who": "you",
+      "source": "https://bitwarden.com/help/emergency-access/"
+    }
+  ]
+}

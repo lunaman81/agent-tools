@@ -216,6 +216,7 @@ Every one carries `Status: implemented`.
 - Changed the default: omit `disable-model-invocation` except for opt-in modes and path-loaded leaves, because the flag hides a skill from the model in Claude Code.
 - Kept Windows-path anti-pattern (harmless).
 - Licensing: user approved usurping; no license file upstream.
+- Decided 2026-12-17 (Gabriel, "Skills: one home each" plan): the location question became "which one home" (Openly, Orden or personal, read from `skill-homes.md` at the repo root); personal skills go to this collection's `skills/`, never a machine folder, and nothing is uploaded to claude.ai by hand.
 
 ## Decision log
 

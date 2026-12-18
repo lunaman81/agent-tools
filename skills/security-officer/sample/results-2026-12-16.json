@@ -1,0 +1,389 @@
+{
+ "sample": true,
+ "person": "Sample person",
+ "date": "2026-12-16",
+ "checklist_version": "0.3.0",
+ "mode": "full",
+ "areas_off": {
+  "code": "Doesn't write software."
+ },
+ "left_device": [
+  "A public lookup of the website address."
+ ],
+ "results": [
+  {
+   "id": "AGENT-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "AGENT-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "AGENT-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "AGENT-04",
+   "status": "fail",
+   "evidence": "Agent settings file: 2 values that look like keys, stored in plain text.",
+   "found": "Two keys sit in plain text in an agent settings file."
+  },
+  {
+   "id": "AGENT-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "AGENT-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "AGENT-07",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "DOMAIN-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "DOMAIN-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "DOMAIN-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "DOMAIN-04",
+   "status": "pass",
+   "evidence": "Public lookup shows the fake-email protection set to reject."
+  },
+  {
+   "id": "DOMAIN-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "DOMAIN-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-01",
+   "status": "pass",
+   "evidence": "Sign-in page lists two passkeys. Text message is no longer a second step."
+  },
+  {
+   "id": "EMAIL-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMAIL-07",
+   "status": "fail",
+   "evidence": "Account page shows the strongest protection mode is not switched on.",
+   "found": "Google's strongest protection mode is off."
+  },
+  {
+   "id": "EMAIL-08",
+   "status": "na",
+   "reason": "No business account."
+  },
+  {
+   "id": "EMERG-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMERG-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMERG-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "EMERG-04",
+   "status": "fail",
+   "evidence": "No printed emergency page at home.",
+   "found": "No printed emergency page at home."
+  },
+  {
+   "id": "EMERG-05",
+   "status": "fail",
+   "evidence": "Nobody else knows where the important papers are (your answer, not seen by me).",
+   "found": "Nobody else knows where the important papers are."
+  },
+  {
+   "id": "EMERG-06",
+   "status": "fail",
+   "evidence": "Apple account shows no legacy contact.",
+   "found": "Your Apple account names no legacy contact."
+  },
+  {
+   "id": "FAMILY-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "FAMILY-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "FAMILY-03",
+   "status": "pass",
+   "evidence": "The family agreed a safe word in person last month (your answer, not seen by me)."
+  },
+  {
+   "id": "FAMILY-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "FAMILY-05",
+   "status": "na",
+   "reason": "No children under 18."
+  },
+  {
+   "id": "FAMILY-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "FAMILY-07",
+   "status": "na",
+   "reason": "No children under 18."
+  },
+  {
+   "id": "HOME-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "HOME-03",
+   "status": "fail",
+   "evidence": "The router still uses the password printed on its sticker (your answer, not seen by me).",
+   "found": "The router still uses the password on its sticker."
+  },
+  {
+   "id": "HOME-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "HOME-05",
+   "status": "fail",
+   "evidence": "Cameras and the TV share the main wifi (your answer, not seen by me).",
+   "found": "Cameras and the TV share the main wifi."
+  },
+  {
+   "id": "HOME-07",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LAPTOP-06",
+   "status": "fail",
+   "evidence": "Screen sharing is switched on. It was off last month.",
+   "found": "Screen sharing is on, though you said you don't use it."
+  },
+  {
+   "id": "LAPTOP-07",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LOGIN-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LOGIN-02",
+   "status": "partial",
+   "evidence": "Password manager report: 9 of 46 passwords flagged as reused or leaked.",
+   "fraction": 0.8,
+   "found": "9 of 46 saved passwords are reused or leaked."
+  },
+  {
+   "id": "LOGIN-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LOGIN-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LOGIN-05",
+   "status": "fail",
+   "evidence": "Backup codes are saved as a photo on the phone (your answer, not seen by me).",
+   "found": "Backup codes are saved as a photo on the phone."
+  },
+  {
+   "id": "LOGIN-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "LOGIN-07",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "MONEY-01",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "MONEY-02",
+   "status": "pass",
+   "evidence": "Brokerage security page: 'Transfer lock: On'."
+  },
+  {
+   "id": "MONEY-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "MONEY-04",
+   "status": "not_checked",
+   "look": "Look in your IRS online account for an identity PIN."
+  },
+  {
+   "id": "MONEY-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "MONEY-06",
+   "status": "fail",
+   "evidence": "Only the three big bureaus are frozen (your answer, not seen by me).",
+   "found": "Only the three big credit bureaus are frozen."
+  },
+  {
+   "id": "MONEY-07",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-01",
+   "status": "fail",
+   "evidence": "Carrier app, Security page: 'Number Lock: Off'.",
+   "found": "Number lock is off in the phone company app."
+  },
+  {
+   "id": "PHONE-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-03",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-05",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PHONE-07",
+   "status": "na",
+   "reason": "Not someone likely to be targeted personally."
+  },
+  {
+   "id": "PRIVACY-01",
+   "status": "fail",
+   "evidence": "Home address showed on 6 of the 13 people-search sites looked at (your answer, not seen by me).",
+   "found": "Your home address shows on 6 of 13 people-search sites."
+  },
+  {
+   "id": "PRIVACY-02",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PRIVACY-04",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  },
+  {
+   "id": "PRIVACY-05",
+   "status": "na",
+   "reason": "Does not live in California."
+  },
+  {
+   "id": "PRIVACY-06",
+   "status": "pass",
+   "evidence": "Made-up result for this sample."
+  }
+ ]
+}

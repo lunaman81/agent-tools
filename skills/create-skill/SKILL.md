@@ -1,8 +1,9 @@
 ---
 name: create-skill
 description: >-
-  Create Agent Skills for Claude Code and Codex, personal or per project. Use
-  when authoring a new skill or asking about SKILL.md structure.
+  Create Agent Skills for Claude Code and Codex in their one home (a project
+  or the personal collection). Use when authoring a new skill or asking about
+  SKILL.md structure.
 ---
 # Creating Skills
 
@@ -15,7 +16,7 @@ This skill guides you through creating effective Agent Skills for Claude Code an
 Before creating a skill, gather essential information from the user about:
 
 1. **Purpose and scope**: What specific task or workflow should this skill help with?
-2. **Target location**: Should this be a personal skill (`~/.agents/skills/`) or a project skill (`<repo>/.agents/skills/`)?
+2. **Home**: which one home the skill belongs to. Ask this first, as one question whose options are the homes listed in [skill-homes.md](../../skill-homes.md) (for example "Openly, Orden, or personal?"), the project you are working in first. The answer decides the folder under Storage Locations; the skill goes there and nowhere else.
 3. **Trigger scenarios**: When should the agent automatically apply this skill?
 4. **Key domain knowledge**: What specialized information does the agent need that it wouldn't already know?
 5. **Output format preferences**: Are there specific templates, formats, or styles required?
@@ -35,7 +36,7 @@ If you need clarification, use the AskUserQuestion tool when available:
 
 ```
 Example AskUserQuestion usage:
-- "Where should this skill be stored?" with options like ["Personal (~/.agents/skills/)", "Project (<repo>/.agents/skills/)"]
+- "Which home does this skill belong to?" with one option per home in skill-homes.md, e.g. ["Openly", "Orden", "Personal"]
 - "Should this skill include executable scripts?" with options like ["Yes", "No"]
 ```
 
@@ -61,12 +62,16 @@ skill-name/
 
 ### Storage Locations
 
-| Type | Path | Scope |
-|------|------|-------|
-| Personal | `~/.agents/skills/<skill-name>/` | Available across all your projects |
-| Project | `<repo>/.agents/skills/<skill-name>/` | Shared with anyone using the repository |
+Every skill has exactly one home. [skill-homes.md](../../skill-homes.md) lists the homes, the repo and folder of each, and the build script (if any) that makes its copies for other places.
+
+| Home | Path | Saved by |
+|------|------|----------|
+| Personal | `skills/<skill-name>/` in this collection (the repo this skill lives in) | A commit pushed to its default branch, then a version bump in `.claude-plugin/plugin.json` |
+| Project | `<repo>/.claude/skills/<skill-name>/` in that project's repo | The project's own way of saving changes |
 
 In a project, Codex reads `<repo>/.agents/skills/` and Claude Code reads `<repo>/.claude/skills/`. A symlink between the two serves both, so write the skill once.
+
+Never write a skill into a machine's own folder (`~/.claude/skills/`, `~/.agents/skills/`): it reaches one machine only and drifts. Never upload a skill to claude.ai by hand. If the skill must also work in claude.ai chat, Cowork or Slack, run the build script skill-homes.md names for its home and say which file the account owner uploads, and where.
 
 A project may add its own requirements for the skills it owns, such as a `Status:` line right after the title or a registry its docs check reads. Follow them, and run the project's checks on the new skill, per the project's **coding-standards** skill.
 
@@ -397,7 +402,7 @@ When helping a user create a skill, follow this process:
 
 Gather information about:
 1. The skill's purpose and primary use case
-2. Storage location (personal vs project)
+2. Its one home (from skill-homes.md)
 3. Trigger scenarios
 4. Any specific requirements or constraints
 5. Existing examples or patterns to follow
