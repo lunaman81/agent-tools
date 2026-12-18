@@ -100,11 +100,12 @@ On the first run, seed the line from `trend` and label it "baseline — one data
 
 ## 4. Light pass (weekly · main session · default model · cheap, ~minutes)
 
-No subagent — mostly deterministic diffing, and the point is it costs almost nothing. Four things:
+No subagent — mostly deterministic diffing, and the point is it costs almost nothing. Five things:
 
 1. **Regression sweep** — run the `verify_check` for each of the last ~10 `applied[]` entries; diff current `deny`/`ask` in `~/.claude/settings.json` against `trust_snapshot` (a missing gate = **SILENT REVERSION** — lead with it loudly); check `expiries` against today.
 2. **What changed since last run** — `git log` on claude-config + the skills repos; new/modified files in `~/.claude/` (skills, hooks, settings, memory dirs); MCP/LaunchAgent count vs `trust_snapshot` (new external capability = flag it).
 3. **What the week's evidence says** — new `tasks/lessons.md` entries across `~/Projects/*/tasks/lessons.md` since last run: is any a *repeat* of a prior correction class (the number that must fall)? Did any incident land on a gated surface (gate failed) vs ungated (gate missing)?
+5. **One home per skill** — from `~/Projects/openly` run `node tools/skills-doctor.mjs --fix --folders "$HOME/Projects/openly,$HOME/Projects/EOS ,$HOME/Projects/family-office"`. It lists skills loaded twice, claude.ai copies older than their home, dead Codex links and old `openly-wt-*` folders, and rebuilds the Openly bundle zip when it is stale. Remove a machine-only duplicate or dead link yourself. Anything only Gabriel can do on claude.ai (switch off a "By you" or Organization library copy, upload the rebuilt zip) goes to him as ONE card naming each item and the page. Never delete a work copy with unsaved changes.
 4. **The single highest-value fix** — one recommendation, with risk-of-doing / risk-of-leaving / evidence. Not a list. If nothing clears the bar, say "nothing worth your time this week" — a valid, good outcome.
 
 Then: write `YYYY-MM-DD-light.md` **opening with the §2.1 trend line** (≤1 screen: trend line, verdict improving/holding/regressing, deltas, the one fix, confidence), update the light-touch fields of `baseline.json` (last_run, counter, key_metrics measured, trust_snapshot), **append this run's data point to `trend`** (date + the measured key_metrics + grades summary; cap at 12), commit.
