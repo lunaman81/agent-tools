@@ -5,7 +5,8 @@ description: >-
   effective, and improving month over month. The weekly light pass finds what
   changed, what's drifting and the single highest-value fix; every 4th run is a
   deep pass by a Fable subagent across setup health, setup shape, self-model
-  accuracy, knowledge compounding and trust boundary. Use on "setup review",
+  accuracy, knowledge compounding and trust boundary, plus a test of new models
+  and tools and a list of what to drop. Use on "setup review",
   "audit my setup", "is my setup getting better", or when the weekly reminder
   fires; say "deep" to force the full pass. Not /checkup (mechanical hygiene)
   or /coach (how Gabriel collaborates).
@@ -147,6 +148,16 @@ Get today's date from `date` first (the subagent can't call it) and pass it in.
 > 5. **Trust boundary** — gate by risk (irreversibility × who-else-sees-it) against leverage, never habit. Under `bypassPermissions` only `deny`/`ask` fire — they're the real surface. Deny adds zero prompts; keep `ask` tight. A gate Gabriel always rubber-stamps without being able to evaluate is theater — propose removing it. An ungated action that texts a person, moves money-adjacent data, deploys, or publishes is a gate candidate however rarely it fires. Classify the month's incidents: gated surface (gate failed) vs ungated (gate missing).
 >
 > **Report contract.** Return: (1) verdict — improving/holding/regressing with the one number that matters; (2) delta — prior fixes kept/adjusted/reverted, grades that moved; (3) scorecard — five grades, one line of evidence each; (4) what's already right; (5) findings with evidence; (6) prioritized recommendations, **max 7**, each with what changes · dimension · risk of doing it · risk of leaving it · **the exact check that will prove it worked** (becomes its `verify_check`); (7) the updated 2–3-sentence self-model summary; (8) proposed refuted/expiry updates; (9) confidence 1–10. Anything mechanical (`/checkup` territory: unused-skill cleanup, dedup, slow hooks) gets one line pointing there, not a finding.
+
+### 5.1 Assume the setup is obsolete (monthly, every deep pass)
+
+Run by the main session, after the subagent's report and before §6. Its findings join the deep report's recommendations (the cap of 7 includes them).
+
+1. **What's new.** List models and tools released or updated in the last 30 days that could replace a part of the setup: a `models.md` role, a T3 Code provider, the browser, computer use, usage meters, voice, a skill. Sources: `/last30days` on "AI coding agents" plus the providers' release notes. Each with a link and its release date.
+2. **Test the top one or two.** Run each on one real task from the last month next to what the setup uses now, same prompt and same check. Record both results. A tool that needs money, a sign-in or an install only Gabriel can do is not tested: it becomes one card in §6.
+3. **Name what to drop.** For each part of the setup, count its use in the last 30 days (skill and MCP tool calls in the session transcripts `~/.claude/projects/*/*.jsonl`, since T3 Code chats never reach `~/.claude/history.jsonl`; scheduled jobs that ran). Name what had zero use or lost a test in step 2. "Nothing to drop" is a valid answer only with the counts that show it.
+
+Dropping and switching follow §6: nothing changes without Gabriel's go.
 
 ## 6. Approval + safety envelope (the one rigid machine)
 

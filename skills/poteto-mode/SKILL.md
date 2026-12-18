@@ -20,6 +20,7 @@ The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, commit message, and final report with the goal.
 - Starting any agent, whether a native subagent or a T3 Code thread → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
+- A finished plan (any playbook, an Autonomous run included) → before implementation, a model excluded under [models.md](models.md) Eligibility, because it wrote none of the plan, reviews it for gaps, missing invariants and over-building. Judge each finding on its merits, tighten the plan, then build.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs and commit messages → **technical-writing**.
