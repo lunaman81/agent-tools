@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gabe's explainers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same dark look as the /explainer pages. Built by SKILL/scripts/library.py from library.json; do not edit the copy in the Space. */
+:root{color-scheme:dark;--bg:#0b1220;--panel:#101a2b;--card:#152135;--edge:#2a3b54;--ink:#edf3fa;--mute:#a9bbd0;--amber:#f0c780;--teal:#79d5ce;--mint:#99debf;--lilac:#c4b5ec;--rose:#f3a6a6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--edge);padding-block:28px 20px;background:#0a101c}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 8px;font-weight:700}
+.lede{color:var(--mute);margin:0 0 18px;max-width:68ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+#q{flex:1 1 260px;max-width:420px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:10px 14px;min-height:44px}
+#q::placeholder{color:#7f93ad}
+#q:focus-visible,.chip:focus-visible,.card:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{color:#1a1405;background:var(--amber);border-color:var(--amber)}
+.chip .c{font:500 12px "IBM Plex Mono",monospace;opacity:.75;margin-left:4px}
+main{padding-block:24px 56px}
+h2{font:500 14px "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin:28px 0 12px}
+h2:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.card:hover{border-color:var(--amber)}
+.card .tag{font:500 13px "IBM Plex Mono",monospace}
+.card b{font-size:19px;line-height:1.25}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card .meta{font:500 13px "IBM Plex Mono",monospace;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.t-personal{color:var(--rose)}.t-family-office{color:var(--mint)}.t-openly{color:var(--teal)}.t-orden{color:var(--lilac)}.t-ai-setup{color:var(--amber)}
+#empty{color:var(--mute)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--edge);padding-block:18px 32px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}#q{max-width:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Gabe's explainers</h1>
+  <p class="lede">Every narrated explainer and walkthrough made for you, in one private place. Newest first. Only your Spacefast account can open this page.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search explainers" autocomplete="off">
+    <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+  </div>
+</div></header>
+<main class="band"><div class="wrap" id="list"></div><p class="wrap" id="empty" hidden>No explainer matches that search.</p></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<script id="library" type="application/json">{{LIBRARY_JSON}}</script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('library').textContent);
+  var items = (data.explainers || []).slice().sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  var ORDER = ['Personal','Family office','Openly','Orden','AI setup'];
+  var tags = ORDER.filter(function(t){ return items.some(function(i){ return i.tag === t; }); })
+    .concat(items.map(function(i){ return i.tag; }).filter(function(t, k, a){ return ORDER.indexOf(t) < 0 && a.indexOf(t) === k; }));
+  var state = { tag: 'All', q: '' };
+  var cls = function(t){ return 't-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var fmt = function(d){ var p = d.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}); };
+  var chips = document.getElementById('chips');
+  ['All'].concat(tags).forEach(function(t){
+    var n = t === 'All' ? items.length : items.filter(function(i){ return i.tag === t; }).length;
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.dataset.tag = t;
+    b.innerHTML = esc(t) + '<span class="c">' + n + '</span>';
+    b.onclick = function(){ state.tag = t; render(); };
+    chips.appendChild(b);
+  });
+  document.getElementById('q').addEventListener('input', function(e){ state.q = e.target.value.trim().toLowerCase(); render(); });
+  function card(i){
+    return '<a class="card" href="' + encodeURI(i.slug) + '/">' +
+      '<span class="tag ' + cls(i.tag) + '">' + esc(i.tag) + '</span>' +
+      '<b>' + esc(i.title) + '</b><p>' + esc(i.summary) + '</p>' +
+      '<span class="meta"><span>' + fmt(i.date) + '</span><span>' + esc(i.length) + '</span></span></a>';
+  }
+  function render(){
+    chips.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.tag === state.tag); });
+    var shown = items.filter(function(i){
+      return (state.tag === 'All' || i.tag === state.tag) &&
+        (!state.q || (i.title + ' ' + i.summary + ' ' + i.tag).toLowerCase().indexOf(state.q) >= 0);
+    });
+    var html = '';
+    (state.tag === 'All' ? tags : [state.tag]).forEach(function(t){
+      var group = shown.filter(function(i){ return i.tag === t; });
+      if (group.length) html += '<h2>' + esc(t) + '</h2><div class="grid">' + group.map(card).join('') + '</div>';
+    });
+    document.getElementById('list').innerHTML = html;
+    document.getElementById('empty').hidden = shown.length > 0;
+  }
+  document.getElementById('foot').textContent = items.length + ' explainers · updated ' + (data.updated ? fmt(data.updated) : '');
+  render();
+})();
+</script>
+</body>
+</html>

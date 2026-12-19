@@ -2,3 +2,9 @@ __pycache__/
 
 # Built explainers hold personal content; they live here but are never committed.
 docs/explainers/
+
+# Gabe's private explainer library (local copy of the Spacefast Space).
+docs/explainer-library/
+# Spacefast sign-in links written by its command line; never committed.
+.spacefast/
+docs/.gitignore
