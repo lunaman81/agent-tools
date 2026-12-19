@@ -12,7 +12,6 @@ docs/docs\.test
 ownedSkills
 \bEffect\b
 Oxlint
-explainer-video
 (^|[\s`(])\.agents/skills/
 `master`
 Oxfmt
