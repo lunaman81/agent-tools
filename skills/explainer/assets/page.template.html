@@ -1,0 +1,337 @@
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#101a2b;--card:#152135;--edge:#2a3b54;--ink:#edf3fa;--mute:#a9bbd0;--amber:#f0c780;--teal:#79d5ce;--mint:#99debf;--lilac:#c4b5ec;--rose:#f3a6a6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--edge);padding-block:22px 0;background:#0a101c}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 8px;font-weight:700}
+.lede{color:var(--mute);margin:0 0 18px;max-width:68ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;font:inherit;font-weight:600;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--amber)}
+nav button:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+main{padding-block:24px 56px}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.stage{position:relative;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#14233a 0%,#0e1828 60%)}
+#stage{display:block;width:100%;height:auto;aspect-ratio:1200/720;cursor:pointer}
+.cap{position:absolute;left:6%;right:6%;bottom:3.5%;text-align:center;font-weight:600;font-size:clamp(15px,1.9vw,25px);line-height:1.3;color:#fff;text-shadow:0 2px 8px #000c,0 0 2px #000;pointer-events:none;text-wrap:balance}
+body.nocc .cap{visibility:hidden}
+.poster{position:absolute;inset:0;display:grid;place-items:center;background:#0b1220a8;border:0;color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.poster span{display:flex;align-items:center;gap:12px;background:var(--amber);color:#1a1405;font-weight:700;font-size:clamp(15px,1.8vw,20px);padding:14px 22px;border-radius:999px;box-shadow:0 10px 30px #0008}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 10px;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+.ctrl button{font:inherit;font-weight:600;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer}
+#play{background:var(--amber);color:#1a1405;border:0;font-size:16px;width:52px}
+#cc.off{opacity:.45;text-decoration:line-through}
+#bar{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+#bar .track{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:#24344c}
+#fill{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--amber);width:0}
+#ticks i{position:absolute;top:14px;width:2px;height:16px;background:#5d7290}
+#time{font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);white-space:nowrap}
+.hint{margin:8px 2px 0;font-size:13px;color:var(--mute)}
+.rail{border:1px solid var(--edge);border-radius:14px;background:var(--panel);padding:10px}
+.rail h2{font-size:15px;margin:4px 8px 8px}
+.ch{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--mute);background:none;border:0;border-radius:10px;padding:10px 8px;min-height:44px;cursor:pointer}
+.ch .n{font:500 13px "IBM Plex Mono",monospace;color:var(--amber)}
+.ch .d{font:500 12px "IBM Plex Mono",monospace}
+.ch.on{background:var(--card);color:var(--ink)}
+#tip{position:fixed;left:0;top:0;max-width:320px;background:#0a101c;border:1px solid var(--amber);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;color:var(--ink);pointer-events:none;z-index:9;box-shadow:0 12px 30px #000a}
+h2.sec{font-size:24px;margin:40px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:18px;cursor:pointer;min-height:44px}
+.card:hover{border-color:var(--amber)}
+.card .tag{font:500 13px "IBM Plex Mono",monospace;color:var(--amber)}
+.card b{display:block;font-size:19px;line-height:1.25;margin:6px 0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+article{max-width:860px;margin:0 auto}
+article section{padding-block:8px 28px;border-bottom:1px solid var(--edge)}
+article section:last-child{border:0}
+article .num{font:500 14px "IBM Plex Mono",monospace;color:var(--amber);margin-top:26px}
+article h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:4px 0 14px}
+article figure{margin:0 0 16px;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#14233a 0%,#0e1828 60%)}
+article figure svg{display:block;width:100%;height:auto}
+article p,article li{max-width:68ch}
+article ul{padding-left:20px}
+.open{border-left:3px solid var(--amber);background:#1b1a14;padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0 0}
+.open b{color:var(--amber)}
+blockquote{margin:12px 0;padding:12px 16px;background:var(--panel);border-radius:10px;font-size:17px}
+code,kbd{font:500 .92em "IBM Plex Mono",monospace;background:#1d2b42;color:var(--amber);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.cheat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+.cheat .row:last-child:nth-child(odd){grid-column:1/-1}
+.row b{font-weight:600}
+.row span{color:var(--mute);font-size:15px}
+.dates{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dates div{flex:1 1 260px;padding:12px 14px;border:1px solid var(--amber);border-radius:12px;background:#1b1a14}
+.dates b{color:var(--amber)}
+.cheat-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.cheat-h h2{margin:0;font-size:24px}
+.cheat-h p{margin:0;color:var(--mute);font-size:14px}
+.stage svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.stage svg .mono,figure svg .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media(max-width:960px){.player{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.rail h2{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#stage{aspect-ratio:1200/610}nav button{padding:12px 10px;font-size:15px}.long{display:none}.cap{position:static;padding:10px 12px 12px;min-height:4.2em;font-size:15px;background:#0b1220}.cheat{grid-template-columns:minmax(0,1fr)}.hint{display:none}svg .sub{display:none}svg .tt1{transform:translateY(12px)}svg .tt2{transform:translateY(24px)}#time{display:none}}
+@media(max-width:560px){.cards,.rail{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+
+<header class="band"><div class="wrap">
+<h1>{{TITLE}}</h1>
+<p class="lede">{{LEDE}}</p>
+<nav role="tablist" aria-label="Views">
+<button role="tab" id="t-video" data-v="video" aria-selected="true">Video<span class="long"> explainer</span></button>
+<button role="tab" id="t-article" data-v="article" aria-selected="false">Article &amp; diagrams</button>
+<button role="tab" id="t-cheat" data-v="cheat" aria-selected="false">Cheat sheet</button>
+</nav></div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="v-video">
+<div class="player">
+<div>
+<div class="stage" id="stagebox">
+<svg id="stage" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Animated diagram for the current chapter"></svg>
+<div class="cap" id="cap" aria-live="polite"></div>
+<button class="poster" id="poster" aria-label="Play the {{LENGTH}} walkthrough"><span>▶ Play the {{LENGTH}} walkthrough</span></button>
+</div>
+<div class="ctrl">
+<button id="play" aria-label="Play">▶</button>
+<div id="bar" role="slider" aria-label="Position" tabindex="0"><div class="track"></div><div id="ticks"></div><div id="fill"></div></div>
+<span id="time">0:00 / 0:00</span>
+<button id="cc" aria-label="Captions on or off">CC</button>
+<button id="speed" aria-label="Playback speed">1×</button>
+</div>
+<p class="hint">Space plays or pauses · ← → skip 5 seconds · [ ] jump chapters · pause, then hover any box for detail</p>
+</div>
+<div class="rail" id="rail"><h2>Chapters</h2></div>
+</div>
+
+<h2 class="sec">Video summary at a glance</h2>
+<div class="cards" id="cards"></div>
+</section>
+
+<section id="v-article" hidden>
+<article id="art"></article>
+</section>
+
+<section id="v-cheat" hidden>
+<div class="cheat-h"><h2>{{CHEAT_HEADING}}</h2><p>{{CHEAT_SUB}}</p></div>
+<div class="cheat" id="cheat"></div>
+{{DATES}}
+</section>
+
+</div></main>
+<div id="tip" hidden></div>
+<audio id="narration" src="narration.mp3" preload="auto"></audio>
+
+<script>
+window.__errors = [];
+addEventListener('error', e => window.__errors.push(String(e.message || e)));
+addEventListener('unhandledrejection', e => window.__errors.push(String(e.reason)));
+</script>
+<script>
+{
+const TL = /*TIMELINE*/null;
+const C = /*CONTENT*/null;
+const W = 1200;
+const K = {card:'#172436',edge:'#30435b',ink:'#edf3fa',mute:'#acbed2',teal:'#79d5ce',mint:'#99debf',lilac:'#c4b5ec',amber:'#f0c780',rose:'#f3a6a6',dim:'#0f1a2b'};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- drawing helpers (all return SVG strings) ---------- */
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 20}" font-weight="${o.w || 400}" fill="${o.fill || K.ink}" text-anchor="${o.a || 'middle'}"${o.cls ? ` class="${o.cls}"` : ''}${o.it ? ' font-style="italic"' : ''}>${esc(s)}</text>`;
+function G(a, inner, tip) {
+  if (a <= 0.001) return '';
+  return `<g opacity="${a.toFixed(3)}" transform="translate(0 ${((1 - a) * 10).toFixed(1)})"${tip ? ` data-tip="${esc(tip)}"` : ''}>${inner}</g>`;
+}
+function box(x, y, w, h, o = {}) {
+  const col = o.col || K.edge, cx = x + w / 2;
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${o.fill || K.card}" stroke="${col}" stroke-width="${o.sw || 2}"${o.dash ? ' stroke-dasharray="7 6"' : ''}/>`;
+  const subs = o.sub ? [].concat(o.sub) : [];
+  const ts = o.ts || 26, gap = 24;
+  let ty = o.ty != null ? o.ty : y + h / 2 + ts * 0.36 - (subs.length ? subs.length * gap / 2 : 0);
+  if (o.title) s += T(cx, ty, o.title, {size: ts, w: 700, fill: o.tcol || K.ink, cls: subs.length && o.ty == null ? 'tt' + subs.length : ''});
+  subs.forEach((l, i) => s += T(cx, ty + gap + 2 + i * gap, l, {size: 19, fill: K.mute, cls: 'sub'}));
+  return s;
+}
+function pill(x, y, w, h, text, col, o = {}) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="1.5"/>` +
+    T(o.a === 'start' ? x + 18 : x + w / 2, y + h / 2 + 7, text, {size: o.size || 19, w: 600, fill: col, a: o.a});
+}
+const plen = p => p.slice(1).reduce((L, q, i) => L + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+function at(p, u) {
+  let d = plen(p) * Math.max(0, Math.min(1, u));
+  for (let i = 1; i < p.length; i++) {
+    const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+    if (d <= s || i === p.length - 1) { const f = s ? Math.min(1, d / s) : 0; return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * f, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f]; }
+    d -= s;
+  }
+}
+function line(p, prog, col, o = {}) {
+  if (prog <= 0.001) return '';
+  const L = plen(p), d = 'M' + p.map(q => q.join(' ')).join(' L');
+  let s = o.dash
+    ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="${o.w || 2}" stroke-dasharray="6 7" opacity="${prog.toFixed(3)}"/>`
+    : `<path d="${d}" fill="none" stroke="${col}" stroke-width="${o.w || 3}" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - prog)).toFixed(1)}"/>`;
+  if (o.head !== false && prog > 0.92) {
+    const a = p[p.length - 2], b = p[p.length - 1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), z = 12;
+    const pt = (r, t) => [b[0] - z * Math.cos(ang) + r * Math.cos(ang + t), b[1] - z * Math.sin(ang) + r * Math.sin(ang + t)];
+    const l = pt(z * .75, Math.PI / 2), r = pt(z * .75, -Math.PI / 2);
+    s += `<path d="M${b[0]} ${b[1]} L${l[0].toFixed(1)} ${l[1].toFixed(1)} L${r[0].toFixed(1)} ${r[1].toFixed(1)}Z" fill="${col}"/>`;
+  }
+  return s;
+}
+function packet(S, p, start, col, period = 2.4) {
+  if (S.still || reduce || S.t < start) return '';
+  const u = ((S.t - start) % period) / period, q = at(p, ss(u));
+  S.under.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="13" fill="${col}" opacity=".18"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6.5" fill="${col}"/>`);
+  return '';
+}
+const head = (n, title) => T(60, 52, String(n).padStart(2, '0'), {size: 18, w: 500, fill: K.amber, a: 'start', cls: 'mono'}) + T(60, 90, title, {size: 30, w: 700, a: 'start'});
+const check = (x, y, col = K.mint) => `<path d="M${x} ${y} l7 7 l13 -15" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y, r, col = K.rose) => `<path d="M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+function meter(x, y, w, frac, col) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="14" rx="7" fill="#24344c"/>` + (frac > 0 ? `<rect x="${x}" y="${y}" width="${Math.max(8, w * frac).toFixed(1)}" height="14" rx="7" fill="${col}"/>` : '');
+}
+
+/* ---------- scenes: one function per chapter, from the explainer folder's scenes.js ---------- */
+/*SCENES*/
+
+/* ---------- time → picture ---------- */
+const scIdx = t => { const i = TL.scenes.findIndex(s => t < s.start + s.duration); return i < 0 ? TL.scenes.length - 1 : i; };
+function sceneSVG(i, t, still) {
+  const sc = TL.scenes[i], lt = t - sc.start, c = k => sc.cues[Math.min(k, sc.cues.length - 1)].t - sc.start;
+  const S = {t: lt, still, c, under: [], on: k => still ? 1 : ss((lt - c(k) + .15) / .7)};
+  const body = SCENES[i](S);
+  return S.under.join('') + body;
+}
+function renderAt(t) {
+  const i = scIdx(t), sc = TL.scenes[i], lt = t - sc.start;
+  const a = Math.min(ss(lt / .45), ss((sc.duration - lt) / .35));
+  return `<g opacity="${(i ? a : Math.min(1, ss((sc.duration - lt) / .35))).toFixed(3)}">${sceneSVG(i, t, false)}</g><g id="hover"></g>`;
+}
+function captionAt(t) {
+  const sc = TL.scenes[scIdx(t)];
+  const c = sc.cues.find(c => t >= c.t - .05 && t < c.end + .25);
+  return c ? c.text : '';
+}
+
+/* ---------- player ---------- */
+const $ = s => document.querySelector(s);
+const audio = $('#narration'), svg = $('#stage'), cap = $('#cap'), tip = $('#tip'), D = TL.duration;
+const fmt = s => { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+let dirty = true, started = false, hoverKey = null;
+const rail = $('#rail');
+TL.scenes.forEach((sc, i) => {
+  const b = document.createElement('button');
+  b.className = 'ch';
+  b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t"></span><span class="d">${fmt(sc.start)}</span>`;
+  b.querySelector('.t').textContent = sc.title;
+  b.onclick = () => seek(sc.start + .05, true);
+  rail.appendChild(b);
+  if (i) { const k = document.createElement('i'); k.style.left = (sc.start / D * 100) + '%'; $('#ticks').appendChild(k); }
+});
+const chips = [...rail.querySelectorAll('.ch')];
+function play() { started = true; $('#poster').hidden = true; const p = audio.play(); if (p) p.catch(() => {}); }
+function seek(t, go) { audio.currentTime = Math.max(0, Math.min(D - .05, t)); started = true; $('#poster').hidden = true; dirty = true; if (go) play(); }
+function frame() {
+  const t = audio.currentTime;
+  if (!audio.paused || dirty) {
+    dirty = false;
+    if (!started) svg.innerHTML = `<g opacity=".55">${sceneSVG(0, TL.scenes[0].duration, true)}</g><g id="hover"></g>`;
+    else svg.innerHTML = renderAt(t);
+    cap.textContent = started ? captionAt(t) : '';
+    const i = scIdx(t);
+    chips.forEach((c, j) => c.classList.toggle('on', started && j === i));
+    $('#time').textContent = fmt(t) + ' / ' + fmt(D);
+    $('#fill').style.width = (t / D * 100) + '%';
+    if (!audio.paused) hideTip();
+  }
+  requestAnimationFrame(frame);
+}
+const pb = $('#play');
+const sync = () => { pb.textContent = audio.paused ? '▶' : '❚❚'; pb.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause'); };
+pb.onclick = () => audio.paused ? play() : audio.pause();
+$('#poster').onclick = play;
+['seeked', 'loadedmetadata', 'timeupdate'].forEach(ev => audio.addEventListener(ev, () => { if (audio.paused) dirty = true; }));
+['play', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, sync));
+svg.addEventListener('click', e => {
+  const el = e.target.closest('[data-tip]');
+  if (el && audio.paused && started) { showTip(el, e); return; }
+  pb.onclick();
+});
+const bar = $('#bar');
+let drag = false;
+const barSeek = e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * D); };
+bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); barSeek(e); });
+bar.addEventListener('pointermove', e => { if (drag) barSeek(e); });
+bar.addEventListener('pointerup', () => drag = false);
+bar.addEventListener('keydown', e => { if (e.key === 'ArrowRight') seek(audio.currentTime + 5); if (e.key === 'ArrowLeft') seek(audio.currentTime - 5); });
+$('#cc').onclick = () => { document.body.classList.toggle('nocc'); $('#cc').classList.toggle('off'); };
+const speeds = [1, 1.25, 1.5, .75]; let sp = 0;
+$('#speed').onclick = () => { sp = (sp + 1) % speeds.length; audio.playbackRate = speeds[sp]; $('#speed').textContent = speeds[sp] + '×'; };
+document.addEventListener('keydown', e => {
+  if ($('#v-video').hidden || e.target.matches('input,textarea') || e.target === bar) return;
+  if (e.code === 'Space') { e.preventDefault(); pb.onclick(); }
+  else if (e.key === 'ArrowRight') seek(audio.currentTime + 5);
+  else if (e.key === 'ArrowLeft') seek(audio.currentTime - 5);
+  else if (e.key === ']') { const i = scIdx(audio.currentTime); if (i + 1 < TL.scenes.length) seek(TL.scenes[i + 1].start + .05); }
+  else if (e.key === '[') { const i = scIdx(audio.currentTime); seek(TL.scenes[Math.max(0, audio.currentTime - TL.scenes[i].start < 2 ? i - 1 : i)].start + .05); }
+});
+function showTip(el, e) {
+  const k = el.getAttribute('data-tip');
+  if (!k) return;
+  if (k !== hoverKey) {
+    hoverKey = k;
+    const b = el.getBBox(), h = svg.querySelector('#hover');
+    if (h) h.innerHTML = `<rect x="${b.x - 6}" y="${b.y - 6}" width="${b.width + 12}" height="${b.height + 12}" rx="16" fill="none" stroke="${K.amber}" stroke-width="2.5"/>`;
+  }
+  tip.textContent = k; tip.hidden = false;
+  const w = tip.offsetWidth, hh = tip.offsetHeight, pad = 14;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = Math.max(8, e.clientX - w - pad);
+  if (y + hh > innerHeight - 8) y = Math.max(8, e.clientY - hh - pad);
+  tip.style.transform = `translate(${x}px,${y}px)`;
+}
+function hideTip() { tip.hidden = true; hoverKey = null; const h = svg.querySelector('#hover'); if (h) h.innerHTML = ''; }
+svg.addEventListener('mousemove', e => {
+  const el = e.target.closest && e.target.closest('[data-tip]');
+  if (el && audio.paused && started) showTip(el, e); else hideTip();
+});
+svg.addEventListener('mouseleave', hideTip);
+
+/* ---------- summary cards, article, cheat sheet ---------- */
+const SUM = C.chapters.map(c => [c.card.tag, c.card.head, c.card.body]);
+$('#cards').innerHTML = SUM.map((s, i) => `<button class="card" data-i="${i}"><span class="tag">${esc(s[0])}</span><b>${esc(s[1])}</b><p>${esc(s[2])}</p></button>`).join('');
+$('#cards').onclick = e => { const c = e.target.closest('.card'); if (c) { seek(TL.scenes[+c.dataset.i].start + .05, true); $('#stagebox').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); } };
+
+const ART = C.chapters.map(c => [c.article.heading, c.article.html]);
+$('#art').innerHTML = ART.map((a, i) => `<section id="a${i + 1}"><div class="num">${String(i + 1).padStart(2, '0')} · ${esc(TL.scenes[i].title)}</div><h2>${esc(a[0])}</h2><figure><svg viewBox="0 0 1200 ${C.chapters[i].article.figure_height || 620}" role="img" aria-label="Diagram: ${esc(TL.scenes[i].title)}">${sceneSVG(i, TL.scenes[i].start + TL.scenes[i].duration, true)}</svg></figure>${a[1]}</section>`).join('');
+
+const CH = C.cheat.rows;
+$('#cheat').innerHTML = CH.map(c => `<div class="row"><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join('');
+
+/* ---------- tabs ---------- */
+const views = ['video', 'article', 'cheat'];
+function show(v) {
+  if (!views.includes(v)) v = 'video';
+  views.forEach(x => { $('#v-' + x).hidden = x !== v; $('#t-' + x).setAttribute('aria-selected', x === v); });
+  if (v !== 'video') audio.pause();
+}
+document.querySelector('nav').onclick = e => { const b = e.target.closest('[data-v]'); if (b) { history.replaceState(null, '', '#' + b.dataset.v); show(b.dataset.v); } };
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+addEventListener('resize', () => dirty = true);
+if (SCENES.length !== TL.scenes.length) window.__errors.push(`scenes.js has ${SCENES.length} scenes but the script has ${TL.scenes.length} chapters`);
+Object.assign(window, {renderAt, TL, C, captionAt, scIdx, sceneSVG, SCENE_COUNT: SCENES.length});
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { dirty = true; sync(); frame(); });
+}
+</script>

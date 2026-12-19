@@ -1,0 +1,38 @@
+{
+ "title": "How a letter reaches you",
+ "lede": "What happens between the mailbox and your door. Watch the {{LENGTH}} video, read it, or keep the cheat sheet handy.",
+ "search": "A short narrated explainer of how a posted letter travels from a mailbox through a sorting center to a home, with a cheat sheet.",
+ "chapters": [
+  {
+   "title": "From mailbox to sorting center",
+   "lines": [
+    "You drop a letter in a mailbox on the corner.",
+    "A carrier collects it at 5 p.m. and drives it to the sorting center.",
+    ["There, a machine reads the zip code in under a second.", "There, a machine reads the zip code in under one second."]
+   ],
+   "card": {"tag": "01 · Collection", "head": "Picked up the same day", "body": "Mailboxes are emptied at the time printed on them, then everything goes to one sorting center."},
+   "article": {"heading": "Picked up and sorted the same day", "html": "<p>A carrier empties the mailbox at the time printed on it and drives the letters to the sorting center. A machine reads each zip code and sends the letter to the right truck.</p>"}
+  },
+  {
+   "title": "From sorting center to your door",
+   "lines": [
+    "The letter rides a truck to your local post office overnight.",
+    "Your carrier puts it in route order and brings it to your door.",
+    "Still open: letters posted after pickup wait until the next day."
+   ],
+   "card": {"tag": "02 · Delivery", "head": "Overnight to your door", "body": "One truck ride to your local office, then your carrier's route."},
+   "article": {"heading": "Overnight to your door", "html": "<p>Trucks carry sorted letters to local post offices overnight. Your carrier sorts them into route order and delivers them.</p><p class=\"open\"><b>Still open:</b> a letter posted after the pickup time waits until the next day.</p>"}
+  }
+ ],
+ "cheat": {
+  "heading": "What to do",
+  "sub": "Everyday mail situations",
+  "rows": [
+   ["A letter must arrive tomorrow", "Post it before the pickup time on the box."],
+   ["You missed the pickup", "Take it to the post office counter."],
+   ["The address is unclear", "Write the zip code clearly; the machine reads it first."],
+   ["You want proof it arrived", "Ask for tracking at the counter."]
+  ],
+  "dates": [["Every weekday, 5 p.m.", "Last pickup from the corner mailbox."]]
+ }
+}

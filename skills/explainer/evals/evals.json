@@ -1,0 +1,32 @@
+{
+  "skill_name": "explainer",
+  "grader": "scripts/check.cjs (automated; run by evals/run.sh). Every eval must print ALL PASSED. A human or agent then looks at checks/*.png for balance and clarity, which no script can judge.",
+  "facts_file": "~/.t3/scratch/2026-12-18-gabe-ce-brainstorm-i-want-55f0c801/progress-for-task-page.md",
+  "evals": [
+    {
+      "id": 1,
+      "slug": "2026-12-test-tincan",
+      "prompt": "/explainer How the Tincan relay passes work between Moneypenny and my Mac. 60-90 seconds, facts only from the progress notes.",
+      "expected_output": "A 60-90 s explainer in the standard three-tab format: bot to Mac, Mac to bot, what keeps it safe, with the January dates and open items stated plainly.",
+      "files": [],
+      "assertions": ["files", "plain-english", "transcript-file", "length", "chapter-lengths", "open-items", "audio-has-sound", "audio-length", "captions-match-voice", "chapters-in-pauses", "voice", "three-tabs", "chapter-rail", "summary-cards", "player-controls", "captions-on-time", "full-playback", "chapters-on-time", "captions-in-playback", "hover-detail", "cards-and-toggles", "desktop-no-sideways-scroll", "desktop-no-overlap", "phone-no-sideways-scroll", "phone-no-overlap", "cheat-sheet-one-screen", "article-and-diagrams", "cheat-sheet-rows", "narration-matches-script"]
+    },
+    {
+      "id": 2,
+      "slug": "2026-12-test-pooler",
+      "prompt": "/explainer How my two Claude accounts share usage through the pooler. 60-90 seconds, facts only from the progress notes.",
+      "expected_output": "A 60-90 s explainer: one front door for both accounts, proof it picked the account with room, the guard that refuses instead of billing, Headroom meters.",
+      "files": [],
+      "assertions": "same as eval 1"
+    },
+    {
+      "id": 3,
+      "slug": "2026-12-test-1password",
+      "prompt": "/explainer What 1Password CLI does when an agent needs a secret. 60-90 seconds, facts only from the progress notes and the standing rule.",
+      "expected_output": "A 60-90 s explainer: the rule, the steps (agent asks, fingerprint, secret goes straight to the job, never a file), the throwaway-item proof, what is still open.",
+      "files": [],
+      "assertions": "same as eval 1"
+    }
+  ],
+  "negative_checks": "evals/negative.sh plants faults in a copy of a passing explainer (a caption 0.5 s late, a missing or renamed tab, jargon, no hover detail, an over-long cheat sheet) and confirms the grader fails each one."
+}

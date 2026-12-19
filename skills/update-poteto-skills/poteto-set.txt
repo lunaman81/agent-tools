@@ -8,6 +8,7 @@ correct
 create-skill
 cut
 end-session
+explainer
 figure-it-out
 how
 in-your-own-words

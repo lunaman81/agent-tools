@@ -1,1 +1,4 @@
 __pycache__/
+
+# Built explainers hold personal content; they live here but are never committed.
+docs/explainers/

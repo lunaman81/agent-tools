@@ -50,9 +50,7 @@ The links are relative, so they also resolve inside a container that mounts `$HO
 The installer replaces only links it owns. A real directory or a foreign link with the same name is
 reported as a conflict and left alone. Rerunning is safe.
 
-`explainer-video` is not in `poteto-set.txt`. Link it yourself if you want it:
-`ln -s ~/agent-tools/skills/explainer-video ~/.claude/skills/explainer-video` (and the same for
-`~/.agents/skills`).
+`explainer` (narrated explainer pages, Gabe's format) is in the set like any other skill.
 
 ## Make it yours
 
@@ -78,9 +76,6 @@ the `adapted` files, keeps the recorded deviations and asks before substantial c
 ## Not included
 
 - The author's project companions. They describe one company's systems and stay private.
-- `explainer-video`'s three reference videos, which contain company material. The skill's
-  narration step calls the author's `gia integrations elevenlabs` and publishes with `gia pages`;
-  point those at your own ElevenLabs key and page host.
 - `orchestrate` mentions `t3-serve-ensure`, a helper on the author's host. Start your T3 server
   however you normally do.
 
