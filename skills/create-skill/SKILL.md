@@ -16,7 +16,7 @@ This skill guides you through creating effective Agent Skills for Claude Code an
 Before creating a skill, gather essential information from the user about:
 
 1. **Purpose and scope**: What specific task or workflow should this skill help with?
-2. **Home**: which one home the skill belongs to. Ask this first, as one question whose options are the homes listed in [skill-homes.md](../../skill-homes.md) (for example "Openly, Orden, or personal?"), the project you are working in first. The answer decides the folder under Storage Locations; the skill goes there and nowhere else.
+2. **Home**. Read [skill-homes.md](../../skill-homes.md) before creating files, including when another creator is requested. Use the named organization or project. Orden defaults to the existing Orden design package, even when working inside Openly. Ask only when ownership is unclear. Pass that destination explicitly to any initializer. If unavailable, locate the shared source or stop. Never fall back to a personal install.
 3. **Trigger scenarios**: When should the agent automatically apply this skill?
 4. **Key domain knowledge**: What specialized information does the agent need that it wouldn't already know?
 5. **Output format preferences**: Are there specific templates, formats, or styles required?
@@ -67,11 +67,12 @@ Every skill has exactly one home. [skill-homes.md](../../skill-homes.md) lists t
 | Home | Path | Saved by |
 |------|------|----------|
 | Personal | `skills/<skill-name>/` in this collection (the repo this skill lives in) | A commit pushed to its default branch, then a version bump in `.claude-plugin/plugin.json` |
+| Orden | Existing Orden design package, `skills/<skill-name>/` | Follow skill-homes.md for the company update |
 | Project | `<repo>/.claude/skills/<skill-name>/` in that project's repo | The project's own way of saving changes |
 
 In a project, Codex reads `<repo>/.agents/skills/` and Claude Code reads `<repo>/.claude/skills/`. A symlink between the two serves both, so write the skill once.
 
-Never write a skill into a machine's own folder (`~/.claude/skills/`, `~/.agents/skills/`): it reaches one machine only and drifts. Never upload a skill to claude.ai by hand. If the skill must also work in claude.ai chat, Cowork or Slack, run the build script skill-homes.md names for its home and say which file the account owner uploads, and where.
+Personal discovery folders (`~/.codex/skills`, `$CODEX_HOME/skills`, `~/.claude/skills`, `~/.agents/skills`) may link to the source only. Keep company files out of the public personal collection. Get approval before updating the organization library. Verify local access and cloud availability separately.
 
 A project may add its own requirements for the skills it owns, such as a `Status:` line right after the title or a registry its docs check reads. Follow them, and run the project's checks on the new skill, per the project's **coding-standards** skill.
 

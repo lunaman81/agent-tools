@@ -43,7 +43,7 @@ Do everything in Standard mode, then add a craftsmanship pass:
 5. **Draft with technique.** Use each of these only where it earns its place: who it's for and what it's used for, so the AI can judge tradeoffs itself; done-criteria written as what must be true when it's finished (not a word count); the real constraints, each with its reason ("don't edit the live sheet — other people are working in it"), since a reason lets the AI handle cases a bare rule misses; the exact output format when the format matters; one or two varied illustrative examples if they'd raise quality, marked as illustrations so they aren't copied; and the goal plus how to check it, rather than a step-by-step script. For high-stakes outputs, add an instruction to draft, check against the done-criteria, and revise before answering.
 6. **Self-critique.** Score your draft 1–10 on clarity, specificity, constraints, and efficiency. Name the weakest dimension.
 7. **Revise** to fix every weakness found. Present only the final version.
-8. **Offer to make it permanent.** If the prompt will be reused, ask: "Want this saved as a skill so you can run it as /name every time?" If yes, hand off to skill-creator.
+8. **Offer to make it permanent.** If the prompt will be reused, ask: "Want this saved as a skill so you can run it as /name every time?" If yes, hand off to gabe:create-skill. Resolve the shared home from skill-homes.md before using any generic creator.
 
 ## Delivery (both modes)
 
