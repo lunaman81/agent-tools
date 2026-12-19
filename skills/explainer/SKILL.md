@@ -1,6 +1,6 @@
 ---
 name: explainer
-description: Make a narrated explainer page in Gabe's approved format - a dark page with three tabs (a narrated, animated diagram video with chapters, captions and summary cards; the same story as an article with diagrams; a one-screen cheat sheet), voiced by ElevenLabs, checked automatically, and published as a private Claude page. Use when asked for an explainer, a video explanation, a narrated walkthrough or "/explainer <topic>", and as the narrated output format of the `teach` skill.
+description: Make a narrated explainer page in Gabe's approved format - a dark page with three tabs (a narrated, animated diagram video with chapters, captions and summary cards; the same story as an article with diagrams; a one-screen cheat sheet), voiced by ElevenLabs, checked automatically, and added to Gabe's private Spacefast explainer library (plus a private Claude page for work topics). Use when asked for an explainer, a video explanation, a narrated walkthrough or "/explainer <topic>", and as the narrated output format of the `teach` skill.
 ---
 
 # Explainer
@@ -122,13 +122,26 @@ bash SKILL/scripts/publish.sh <folder> <this session's scratchpad folder>
 
 It refuses unless the last check passed, copies `index.html` and `narration.mp3` into the scratchpad, and records the standing design pick. Then publish with the Artifact tool: `file_path` = the copied `index.html`, `files` = `{"narration.mp3": "<copied narration.mp3>"}`, `icon` = `play`. To update an explainer published earlier, pass its `url`. Pages are private. Never share, send or post one unless Gabe asks for that specific share.
 
-### 7. Add it to the library
+For a **Personal** or **Family office** explainer, skip this step: the library below is its only home, so personal and family-office content stays off company Claude accounts.
 
-TODO (task page step 6): add each new explainer to Gabe's private Spacefast library, owned by g@jttlife.com. Not built yet. Until it is, list the new link in the reply.
+### 7. Add it to the library (always)
+
+Every explainer that passed the checks goes into Gabe's private library: one Spacefast Space owned by g@jttlife.com, with a home page of cards (title, summary, date, length, topic tag) and each explainer at `/<folder name>/`.
+
+```
+python3 SKILL/scripts/library.py add <folder> --tag "<Personal | Family office | Openly | Orden | AI setup>"
+python3 SKILL/scripts/library.py publish --message "Add <title>"
+```
+
+- `add` refuses unless the last check passed. It copies `index.html` and `narration.mp3` into the local copy of the library (`~/agent-tools/docs/explainer-library/`, git-ignored), takes the title, summary and length from `explainer.json` and `timeline.json`, and adds a card to `library.json`. Override any of them with `--title`, `--summary`, `--length`, `--date`, `--slug`. Re-adding the same folder replaces its card and files, so a fixed explainer keeps the same address.
+- `publish` checks the Space is private (no public access, no links, nobody added) before and after, refuses if anything in the Space is missing from the local copy, then publishes the whole library. It prints the address and Spacefast's own privacy line ("Space access is: Private ...").
+- Settings (which Space) live in `~/.config/explainer-library/config.json`, never in this repo. The Spacefast command line must be signed in on this Mac (`npx -y spacefast@latest whoami`). If a Spacefast step fails, the script prints the error's code, request id and fix: follow the fix, and report the code and request id.
+- Never create share links, add people or make the Space public. Gabe opens the library by signing in to Spacefast as g@jttlife.com.
+- To take an explainer out: `library.py remove <slug>`, then `library.py publish --allow-removed <slug>`.
 
 ## Reply
 
-Lead with the link. Then one line each: length and chapters, the check result (`ALL PASSED n/n`), characters sent to ElevenLabs, and anything still open. Never say it is done without the check output.
+Lead with the link: the library address `<Space address>/<slug>/` (plus the Claude page, when step 6 ran). Then one line each: length and chapters, the check result (`ALL PASSED n/n`), characters sent to ElevenLabs, and anything still open. Never say it is done without the check output.
 
 ## Teach
 
