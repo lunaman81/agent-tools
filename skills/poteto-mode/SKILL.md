@@ -30,6 +30,7 @@ The remaining triggers live only here:
 - Deploy status, or landing a change → the project's **release** skill, through its production verification.
 - Reviewer comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
+- A job with a locked checklist (the project's **done-gate** opens its record) → it is done only when `python3 ~/.claude/hooks/finish_lock.py finish <id>` prints `COMPLETE`. Never call it done, finished or complete before that; the end-of-turn check refuses the reply in Claude Code and, through the Codex bridge, in Codex. Blocked → `finish_lock.py wait`. A helper reports its own result; only the parent job's finish closes the job. This is a mistake guard, not a security boundary.
 
 ## Principles
 
