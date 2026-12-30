@@ -78,9 +78,10 @@ records why the set is global and the commands that prove it still is.
   a rule the project's linter enforces gets no prose.
 - One-off scripts are committed only when they help a future investigation, and deleted after use.
 - Every skill here carries a `Status:` line and an entry in
-  [poteto-set.txt](poteto-set.txt). A skill with `disable-model-invocation: true` also carries
-  `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, because Codex ignores the
-  frontmatter flag.
+  [poteto-set.txt](poteto-set.txt). A skill Gabriel types by name must not carry
+  `agents/openai.yaml` with `allow_implicit_invocation: false`: Codex then leaves it out of its
+  skill list and typing `$name` finds nothing (tested 2026-12-30). Only `principle-*` skills, read
+  by path, carry it.
 
 ### Not adopted
 
