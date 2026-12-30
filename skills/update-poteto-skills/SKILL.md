@@ -89,7 +89,7 @@ records why the set is global and the commands that prove it still is.
 | `setup-pstack`, `poteto-help` | Install and model configuration; replaced by [models.md](../poteto-mode/models.md). The project half of `setup-pstack` (offer a project verification skill) became **setup-poteto**, which drafts every companion slot. It is ours, rewritten from scratch, so it has no row in `upstream.tsv`. |
 | `no-comments`, `comment-sicko` agent, `deslop` (cursor-team-kit) | The project's coding-standards skill owns comment and cleanup policy |
 | `tdd` | Bug fix starts from a test that reproduces the defect |
-| `recall`, `sharpen`, `automate-me`, `ketchup-video`, `make-bot-ui`, `create-verification-skill`, `create-formal-verification-skill`, `maintain-*-verification-skill` | Not needed yet; verification is the project's verify skill |
+| `recall`, `automate-me`, `ketchup-video`, `make-bot-ui`, `create-verification-skill`, `create-formal-verification-skill`, `maintain-*-verification-skill` | Not needed yet; verification is the project's verify skill |
 | Playbooks: Runtime forensics, Trace forensics, Babysit, Shipping, Opening a PR, Autopilot-full, Autopilot-stack, Multi-phase plan, Worktree cleanup | PR, cloud or Cursor specific, or folded into the project's release skill or `orchestrate` |
 | `poteto-mode/references/bugbot-triage.md`, `poteto-mode/scripts/*` (watch-pr, check-plan, worktree-audit, bootstrap) | PR and Cursor tooling |
 | Plugin packaging (`plugin.json`, `.cursor-plugin/`, `README.md`, `assets/`), `docs/guide/`, `automations/benny/` | Cursor install and marketing; our skills live in `~/agent-tools` |

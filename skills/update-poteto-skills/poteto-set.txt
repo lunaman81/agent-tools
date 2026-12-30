@@ -41,8 +41,10 @@ principle-subtract-before-you-add
 principle-test-behavior-not-implementation
 principle-type-system-discipline
 reflect
+reframe
 reorganize-files
 setup-poteto
+sharpen
 show-me-your-work
 statechart
 swarm
