@@ -1,11 +1,14 @@
 architect
 arena
+automate-me
 benchmark-checklist
 blast-radius
 boost-prompt
 bro
 correct
+create-formal-verification-skill
 create-skill
+create-verification-skill
 cut
 end-session
 explainer
@@ -14,6 +17,12 @@ how
 in-your-own-words
 interrogate
 ketchup
+ketchup-video
+maintain-formal-verification-skill
+maintain-verification-skill
+make-bot-ui
+no-comments
+no-prose
 orchestrate
 poteto-mode
 principle-attack-the-premise
@@ -40,6 +49,7 @@ principle-sequence-verifiable-units
 principle-subtract-before-you-add
 principle-test-behavior-not-implementation
 principle-type-system-discipline
+recall
 reflect
 reframe
 reorganize-files
@@ -48,6 +58,7 @@ sharpen
 show-me-your-work
 statechart
 swarm
+tdd
 teach
 technical-writing
 typescript-best-practices

@@ -99,3 +99,17 @@ pstack/skills/statechart/scripts/tsconfig.json	skills/statechart/scripts/tsconfi
 pstack/skills/statechart/scripts/worker.ts	skills/statechart/scripts/worker.ts	verbatim
 pstack/skills/statechart/scripts/test/	-	excluded
 pstack/skills/figure-it-out/SKILL.md	skills/figure-it-out/SKILL.md	adapted
+pstack/skills/automate-me/SKILL.md	skills/automate-me/SKILL.md	adapted
+pstack/skills/create-formal-verification-skill/SKILL.md	skills/create-formal-verification-skill/SKILL.md	verbatim
+pstack/skills/create-verification-skill/SKILL.md	skills/create-verification-skill/SKILL.md	adapted
+pstack/skills/create-verification-skill/references/feature-map-example/README.md	skills/create-verification-skill/references/feature-map-example/README.md	verbatim
+pstack/skills/create-verification-skill/references/feature-map-example/create-note.md	skills/create-verification-skill/references/feature-map-example/create-note.md	verbatim
+pstack/skills/create-verification-skill/references/feature-map-example/search.md	skills/create-verification-skill/references/feature-map-example/search.md	verbatim
+pstack/skills/ketchup-video/SKILL.md	skills/ketchup-video/SKILL.md	verbatim
+pstack/skills/maintain-formal-verification-skill/SKILL.md	skills/maintain-formal-verification-skill/SKILL.md	verbatim
+pstack/skills/maintain-verification-skill/SKILL.md	skills/maintain-verification-skill/SKILL.md	adapted
+pstack/skills/make-bot-ui/SKILL.md	skills/make-bot-ui/SKILL.md	verbatim
+pstack/skills/no-comments/SKILL.md	skills/no-comments/SKILL.md	adapted
+pstack/skills/recall/SKILL.md	skills/recall/SKILL.md	adapted
+pstack/skills/tdd/SKILL.md	skills/tdd/SKILL.md	verbatim
+pstack/agents/comment-sicko.md	skills/no-comments/references/comment-sicko.md	verbatim
