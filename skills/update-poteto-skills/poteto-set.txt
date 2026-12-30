@@ -3,6 +3,7 @@ arena
 automate-me
 benchmark-checklist
 blast-radius
+bold
 boost-prompt
 bro
 correct
