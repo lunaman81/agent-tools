@@ -16,7 +16,7 @@ This skill guides you through creating effective Agent Skills for Claude Code an
 Before creating a skill, gather essential information from the user about:
 
 1. **Purpose and scope**: What specific task or workflow should this skill help with?
-2. **Home**. Read [skill-homes.md](../../skill-homes.md) before creating files, including when another creator is requested. Use the named organization or project. Orden defaults to the existing Orden design package, even when working inside Openly. Ask only when ownership is unclear. Pass that destination explicitly to any initializer. If unavailable, locate the shared source or stop. Never fall back to a personal install.
+2. **Home**. Read [skill-homes.md](../../skill-homes.md) before creating files, including when another creator is requested. Use the named organization or project. Orden skills live in the project Orden shares with Openly, never in a personal folder. Ask only when ownership is unclear. Pass that destination explicitly to any initializer. If unavailable, locate the shared source or stop. Never fall back to a personal install.
 3. **Trigger scenarios**: When should the agent automatically apply this skill?
 4. **Key domain knowledge**: What specialized information does the agent need that it wouldn't already know?
 5. **Output format preferences**: Are there specific templates, formats, or styles required?
@@ -67,7 +67,7 @@ Every skill has exactly one home. [skill-homes.md](../../skill-homes.md) lists t
 | Home | Path | Saved by |
 |------|------|----------|
 | Personal | `skills/<skill-name>/` in this collection (the repo this skill lives in) | A commit pushed to its default branch, then a version bump in `.claude-plugin/plugin.json` |
-| Orden | Existing Orden design package, `skills/<skill-name>/` | Follow skill-homes.md for the company update |
+| Orden | The project it shares with Openly, `.claude/skills/<skill-name>/` | That project's own way of saving changes; skill-homes.md covers the company download |
 | Project | `<repo>/.claude/skills/<skill-name>/` in that project's repo | The project's own way of saving changes |
 
 In a project, Codex reads `<repo>/.agents/skills/` and Claude Code reads `<repo>/.claude/skills/`. A symlink between the two serves both, so write the skill once.
