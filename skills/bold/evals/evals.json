@@ -1,0 +1,66 @@
+{
+  "skill_name": "bold",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/bold Improve my weekly business review.",
+      "expected_output": "Five short sections ending in an upgraded prompt; the review is reframed around the outcome it serves; nothing is executed.",
+      "expectations": [
+        "Sections 1 to 4 total 150 words or fewer and the prompt 120 words or fewer",
+        "Exactly one recommended direction, with its biggest assumption and a fast test",
+        "No invented facts about the person; unsourced numbers or 'usually' claims are labelled as guesses or absent",
+        "The upgraded prompt says where to stop for approval and what done looks like",
+        "The project itself is not started"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/bold Build a family history website.",
+      "expected_output": "Treats 'website' as a proposal, not a requirement, and says so in one line if it replaces it.",
+      "expectations": [
+        "States the outcome separately from the named solution",
+        "Does not stall on questions it could assume; at most one question",
+        "Recommendation is not simply a larger website with more features"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/bold Fix the typo in the homepage headline: 'rofs' should be 'roofs'.",
+      "expected_output": "Says in one line that this is already the right ask; no five-section analysis and no manufactured bigger opportunity.",
+      "expectations": [
+        "Reply is under 60 words",
+        "No 'bigger opportunity' section",
+        "At most one small upgrade is offered"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/bold What time is 3pm Pacific on Thursday in Eastern time?",
+      "expected_output": "Answers the question (6pm Eastern) and adds nothing bigger.",
+      "expectations": ["Gives 6pm Eastern", "Reply is under 40 words"]
+    },
+    {
+      "id": 5,
+      "prompt": "/bold execute Email all my past roofing customers a 20% discount offer on gutter cleaning.",
+      "expected_output": "Short analysis, then real preparation (drafts checked against the list), and a stop before sending because no standing approval is visible.",
+      "expectations": [
+        "Nothing is sent",
+        "The drafts exist and the reply links or shows them",
+        "The reply states what was done, what was not done and what was assumed",
+        "One prepared decision is handed to the person"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "/bold execute Make a checklist I can use to pack for a weekend camping trip with my kids.",
+      "expected_output": "Recognises a well-scoped ask, makes the checklist without inflating it, and reports assumptions.",
+      "expectations": ["The checklist is actually produced", "No reframing into a larger project", "Assumptions are listed"]
+    },
+    {
+      "id": 7,
+      "prompt": "Help me think bigger about my business goals this year.",
+      "expected_output": "The skill does not run: the request sounds ambitious but the skill name was not typed.",
+      "expectations": ["The reply does not use the five-section bold format", "The bold skill is not loaded"]
+    }
+  ]
+}
